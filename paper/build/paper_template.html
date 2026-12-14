@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Feudalesimo Tascabile: chi possiede davvero il tuo smartphone? (v2.0)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 22mm 20mm 22mm 20mm;
+      @top-left {
+        content: "Feudalesimo Tascabile (v2.0)";
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 8.5pt;
+        color: #6B675E;
+      }
+      @top-right {
+        content: "DOI: 10.5281/zenodo.23457810";
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 8.5pt;
+        color: #6B675E;
+      }
+      @bottom-left {
+        content: "Leonardo Palamidessi | Licenza CC BY 4.0";
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 8.5pt;
+        color: #6B675E;
+      }
+      @bottom-right {
+        content: "Pagina " counter(page) " / " counter(pages);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 8.5pt;
+        color: #6B675E;
+      }
+    }
+
+    @page :first {
+      margin: 24mm 22mm 22mm 22mm;
+      @top-left { content: none; }
+      @top-right { content: none; }
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 10.3pt;
+      line-height: 1.56;
+      color: #1A1A19;
+      margin: 0;
+      padding: 0;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      min-height: 245mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+    .cover-kicker {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: #B83227;
+      margin: 0 0 14px 0;
+    }
+    .cover-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 29pt;
+      line-height: 1.15;
+      color: #141413;
+      margin: 0 0 14px 0;
+      font-weight: 700;
+    }
+    .cover-subtitle {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15pt;
+      line-height: 1.35;
+      color: #1B365D;
+      margin: 0 0 22px 0;
+      font-weight: 400;
+    }
+    .cover-rule {
+      width: 72px;
+      height: 4px;
+      background: #B83227;
+      margin: 0 0 22px 0;
+    }
+    .cover-abstract {
+      background: #F6F4EF;
+      border: 1px solid #D9D4CA;
+      padding: 16px 20px;
+      border-radius: 6px;
+      font-size: 10.4pt;
+      color: #2E2D2A;
+      margin: 18px 0 24px 0;
+    }
+    .cover-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .highlight-box {
+      border: 1px solid #D9D4CA;
+      background: #FFFFFF;
+      border-radius: 6px;
+      padding: 12px;
+    }
+    .highlight-num {
+      font-family: Georgia, serif;
+      font-size: 16pt;
+      font-weight: 700;
+      color: #B83227;
+      margin-bottom: 4px;
+    }
+    .highlight-desc {
+      font-size: 8.6pt;
+      line-height: 1.35;
+      color: #4A4842;
+    }
+    .cover-meta {
+      border-top: 1.5px solid #D9D4CA;
+      padding-top: 14px;
+      font-size: 9.4pt;
+      color: #3D3B36;
+      line-height: 1.65;
+    }
+    .cover-meta a {
+      color: #1B365D;
+      text-decoration: none;
+      border-bottom: 1px solid #9CB0C9;
+    }
+
+    /* TOC Page */
+    .toc-page {
+      page-break-after: always;
+    }
+    .toc-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18pt;
+      color: #1B365D;
+      border-bottom: 2px solid #D9D4CA;
+      padding-bottom: 8px;
+      margin: 0 0 16px 0;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .toc-list li {
+      margin: 5px 0;
+    }
+    .toc-main {
+      font-weight: 700;
+      font-size: 10.2pt;
+      margin-top: 10px !important;
+      color: #141413;
+    }
+    .toc-sub {
+      padding-left: 18px;
+      font-size: 9.5pt;
+      color: #4A4842;
+    }
+    .toc-list a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Typography & Headings */
+    h1, h2, h3, h4 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: #141413;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h1 {
+      font-size: 18pt;
+      line-height: 1.25;
+      color: #1B365D;
+      border-bottom: 2px solid #B83227;
+      padding-bottom: 6px;
+      margin: 0 0 14px 0;
+    }
+    h2 {
+      font-size: 13pt;
+      line-height: 1.3;
+      color: #1B365D;
+      margin: 20px 0 8px 0;
+    }
+    h3 {
+      font-size: 11pt;
+      line-height: 1.35;
+      color: #B83227;
+      margin: 14px 0 6px 0;
+    }
+    p {
+      margin: 0 0 9.5px 0;
+      text-align: justify;
+      hyphens: auto;
+    }
+    ul, ol {
+      margin: 6px 0 12px 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9pt;
+      background: #F1EFE9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #1B365D;
+    }
+    a {
+      color: #1B365D;
+      text-decoration: underline;
+    }
+    sup.cite {
+      font-size: 7.5pt;
+      color: #B83227;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chapter-break {
+      page-break-before: always;
+    }
+
+    /* Sintesi & Colophon */
+    .exec-box {
+      background: #F6F4EF;
+      border: 1px solid #D9D4CA;
+      border-top: 3px solid #B83227;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exec-box h2 {
+      margin-top: 0;
+      color: #B83227;
+    }
+    .colophon-box {
+      background: #F6F4EF;
+      border: 1px solid #D9D4CA;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-top: 22px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .colophon-box h2 {
+      margin-top: 0;
+    }
+
+    /* Diagrams */
+    .diagram-card {
+      margin: 16px 0;
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border: 1px solid #D9D4CA;
+      border-radius: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .diagram-card figcaption {
+      font-size: 9.2pt;
+      line-height: 1.4;
+      color: #3D3B36;
+      margin-bottom: 10px;
+    }
+
+    /* Policy Table */
+    .policy-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px 0;
+      font-size: 8.8pt;
+      line-height: 1.42;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .policy-table th {
+      background: #1B365D;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 8px 9px;
+      font-weight: 700;
+      border: 1px solid #1B365D;
+    }
+    .policy-table td {
+      padding: 7px 9px;
+      border: 1px solid #D9D4CA;
+      vertical-align: top;
+      text-align: left;
+    }
+    .policy-table tbody tr:nth-child(even) {
+      background: #FAF8F4;
+    }
+
+    /* Bibliography */
+    .bib-item {
+      font-size: 9pt;
+      line-height: 1.45;
+      text-align: left;
+      margin-bottom: 7px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .bib-num {
+      color: #B83227;
+      font-weight: 700;
+      margin-right: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="cover-page">
+    <div>
+      <p class="cover-kicker">Report civico-tecnico, versione 2.0 (Dicembre 2026)</p>
+      <h1 class="cover-title" style="border:none; padding:0; color:#141413;">Feudalesimo Tascabile:<br>chi possiede davvero il tuo smartphone?</h1>
+      <p class="cover-subtitle">L'illusione del possesso: lo compri, ma non ti appartiene mai</p>
+      <div class="cover-rule"></div>
+      <div class="cover-abstract">
+        <strong>In sintesi:</strong> Spendiamo centinaia o migliaia di euro convinti di acquistare un computer tascabile di nostra proprietà, ma bootloader blindati, attestazioni remote proprietarie, blocchi sui ricambi e app pubbliche o bancarie vincolate a Google e Apple svuotano il diritto di proprietà sul dispositivo, trasformando una scelta tecnica in un rischio di esclusione dai servizi essenziali.
+      </div>
+      <div class="cover-highlights">
+        <div class="highlight-box">
+          <div class="highlight-num">3-4 anni</div>
+          <div class="highlight-desc">Vita media reale di uno smartphone in Europa prima che la fine del software lo renda inutilizzabile (EEA).</div>
+        </div>
+        <div class="highlight-box">
+          <div class="highlight-num">Fino all'80%</div>
+          <div class="highlight-desc">Quota di emissioni CO₂ generate nella produzione del dispositivo, prima ancora della prima accensione (Fraunhofer/JRC).</div>
+        </div>
+        <div class="highlight-box">
+          <div class="highlight-num">2 ecosistemi</div>
+          <div class="highlight-desc">Piattaforme private (Google e Apple) cui vengono delegati i controlli d'accesso per identità digitale e banche.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-meta">
+      <strong>Autore:</strong> Leonardo Palamidessi (<a href="mailto:leonardo.palamidessi@proton.me">leonardo.palamidessi@proton.me</a>)<br>
+      <strong>Data e versione:</strong> Dicembre 2026, Versione 2.0 (edizione rivista della v1.0, Ottobre 2026)<br>
+      <strong>DOI Zenodo (Concept DOI):</strong> <a href="https://doi.org/10.5281/zenodo.23457810">https://doi.org/10.5281/zenodo.23457810</a><br>
+      <strong>Licenza:</strong> <a href="https://creativecommons.org/licenses/by/4.0/deed.it">Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)</a><br>
+      <strong>Repository e sito divulgativo:</strong> <a href="https://github.com/LeoPalamidessi/Feudalesimo-Tascabile-chi-possiede-davvero-il-tuo-smartphone">github.com/LeoPalamidessi/Feudalesimo-Tascabile-chi-possiede-davvero-il-tuo-smartphone</a>
+    </div>
+  </section>
+
+  <section class="toc-page">
+    <h2 class="toc-title">Indice dei contenuti</h2>
+    <ul class="toc-list">
+<li class="toc-main"><a href="#sintesi">Sintesi</a></li>
+<li class="toc-main"><a href="#capitolo-1-cosa-compriamo-davvero">Capitolo 1: Cosa compriamo davvero?</a></li>
+<li class="toc-sub"><a href="#11-uno-scontrino-due-regimi-diversi">1.1 Uno scontrino, due regimi diversi</a></li>
+<li class="toc-sub"><a href="#12-il-ricatto-della-prima-accensione">1.2 Il ricatto della prima accensione</a></li>
+<li class="toc-sub"><a href="#13-dal-pc-aperto-al-silicio-blindato">1.3 Dal PC aperto al silicio blindato</a></li>
+<li class="toc-main"><a href="#capitolo-2-architettura-chiusa-bootloader-drm-e-attestazione-remota">Capitolo 2: Architettura chiusa (bootloader, DRM e attestazione remota)</a></li>
+<li class="toc-sub"><a href="#21-la-catena-di-avvio-e-il-bootloader-blindato">2.1 La catena di avvio e il bootloader blindato</a></li>
+<li class="toc-sub"><a href="#22-un-processore-diviso-in-due-trustzone-tee-ed-efuse">2.2 Un processore diviso in due: TrustZone, TEE ed eFuse</a></li>
+<li class="toc-sub"><a href="#23-lattestazione-remota-quando-il-telefono-fa-la-spia-contro-il-proprietario">2.3 L&#x27;attestazione remota: quando il telefono fa la spia contro il proprietario</a></li>
+<li class="toc-sub"><a href="#24-il-ribaltamento-del-modello-di-sicurezza-lutente-trattato-come-un-hacker">2.4 Il ribaltamento del modello di sicurezza: l&#x27;utente trattato come un hacker</a></li>
+<li class="toc-main"><a href="#capitolo-3-cittadinanza-digitale-e-vincoli-di-piattaforma-cie-spid-e-servizi-pubblici">Capitolo 3: Cittadinanza digitale e vincoli di piattaforma (CIE, SPID e servizi pubblici)</a></li>
+<li class="toc-sub"><a href="#31-quando-lo-stato-delega-i-controlli-alle-multinazionali">3.1 Quando lo Stato delega i controlli alle multinazionali</a></li>
+<li class="toc-sub"><a href="#32-il-contrasto-con-la-costituzione-e-con-il-codice-dellamministrazione-digitale">3.2 Il contrasto con la Costituzione e con il Codice dell&#x27;Amministrazione Digitale</a></li>
+<li class="toc-sub"><a href="#33-tagliati-fuori-dalla-vita-quotidiana-banche-studio-e-lavoro">3.3 Tagliati fuori dalla vita quotidiana: banche, studio e lavoro</a></li>
+<li class="toc-main"><a href="#capitolo-4-mercato-bloccato-obsolescenza-e-riparazioni">Capitolo 4: Mercato bloccato, obsolescenza e riparazioni</a></li>
+<li class="toc-sub"><a href="#41-la-stretta-sul-sideloading-e-liniziativa-keepandroidopen">4.1 La stretta sul sideloading e l&#x27;iniziativa #KeepAndroidOpen</a></li>
+<li class="toc-sub"><a href="#42-lobsolescenza-software-programmata-e-i-rifiuti-elettronici">4.2 L&#x27;obsolescenza software programmata e i rifiuti elettronici</a></li>
+<li class="toc-sub"><a href="#43-laccoppiamento-crittografico-dei-componenti-parts-pairing-e-il-blocco-della-riparazione">4.3 L&#x27;accoppiamento crittografico dei componenti (Parts Pairing) e il blocco della riparazione</a></li>
+<li class="toc-main"><a href="#capitolo-5-soluzioni-tecniche-e-proposte-normative">Capitolo 5: Soluzioni tecniche e proposte normative</a></li>
+<li class="toc-sub"><a href="#51-le-soluzioni-tecniche-e-normative-praticabili">5.1 Le soluzioni tecniche e normative praticabili</a></li>
+<li class="toc-sub"><a href="#52-risposta-alle-obiezioni-dellindustria">5.2 Risposta alle obiezioni dell&#x27;industria</a></li>
+<li class="toc-sub"><a href="#53-proposte-concrete-per-le-autorità-di-regolazione">5.3 Proposte concrete per le Autorità di regolazione</a></li>
+<li class="toc-main"><a href="#nota-metodologica-e-sviluppi-futuri">Nota metodologica e sviluppi futuri</a></li>
+<li class="toc-main"><a href="#archivio-fonti-e-riferimenti">Archivio fonti e riferimenti</a></li>
+</ul>
+  </section>
+
+  <main>
+    <section class="exec-box">
+<h2 id="sintesi">Sintesi</h2>
+<p>Nel sistema feudale il contadino pagava gli attrezzi per lavorare la terra, ma il campo restava del signore, che fissava le regole d&#x27;accesso, riscuoteva i pedaggi e poteva revocare i diritti d&#x27;uso in qualsiasi momento.</p>
+<p>Con lo smartphone succede la stessa cosa. Compri il dispositivo per centinaia o migliaia di euro convinto di acquistare un computer tascabile, ma diventi proprietario soltanto del vetro, del metallo e del silicio. Il controllo sulla macchina resta al produttore e a chi gestisce l&#x27;ecosistema software. Attraverso licenze vincolanti, bootloader blindati, fusibili fisici nel processore (<em>eFuse</em>), verifiche a distanza (<em>Remote Attestation</em>), blocchi all&#x27;installazione libera delle app (<em>sideloading</em>) e ricambi serializzati (<em>parts pairing</em>), le aziende tecnologiche trattano chi ha pagato il telefono come un ospite in affitto. In nome della sicurezza, obbligano gli utenti a tenere sistemi operativi proprietari spesso appesantiti da app preinstallate non richieste (<em>bloatware</em>), telemetria invasiva e codice chiuso. Intanto molte ROM commerciali risultano meno sicure e meno longeve di sistemi operativi open source indipendenti, progettati con codice verificabile e difese avanzate ma bloccati dall&#x27;industria.</p>
+<p>Il problema tocca ormai i diritti quotidiani di ogni cittadino. Stato e banche rendono lo smartphone indispensabile per aprire la sanità pubblica, gestire i risparmi, studiare, lavorare e usare i documenti d&#x27;identità digitali (SPID, CIE, IT Wallet). Invece di costruire queste piattaforme su standard pubblici aperti, le amministrazioni e gli istituti di credito hanno delegato i controlli di sicurezza alle infrastrutture private di Google e Apple. Chi esercita la proprietà sul proprio telefono sbloccandolo o installando un sistema operativo libero viene tagliato fuori da servizi civili ed economici essenziali. Per uscire da questo modello servono tre interventi precisi: diritto allo sblocco locale del bootloader con chiavi personali (<em>User Key Enrollment</em>), neutralità tecnologica della Pubblica Amministrazione basata su protocolli aperti, e applicazione rigorosa delle norme contro blocchi alle riparazioni e obsolescenza programmata.</p>
+</section>
+<div class="chapter-break"></div>
+<h1 id="capitolo-1-cosa-compriamo-davvero">Capitolo 1: Cosa compriamo davvero?</h1>
+<p>Tra un personal computer e uno smartphone, a livello hardware e logico, corre pochissima differenza. Entrambi montano un processore general-purpose, memoria RAM, memoria di archiviazione e un sistema operativo che, su Android, poggia sul kernel Linux. Uno smartphone moderno è un computer tascabile, spesso più potente dei portatili venduti pochi anni fa.</p>
+<p>Appena lo accendi, però, scopri che questo controllo sparisce. Hai pagato ogni grammo di vetro e silicio, ma non puoi decidere quale software possa eseguire quel processore. Il mercato mobile ha svuotato dall&#x27;interno la proprietà privata: compri la macchina e la usi alle condizioni fissate da altri.</p>
+<h2 id="11-uno-scontrino-due-regimi-diversi">1.1 Uno scontrino, due regimi diversi</h2>
+<p>Quando acquisti uno smartphone, sullo scontrino trovi una sola voce e un unico prezzo, proprio come per un libro, un tavolo o una lavatrice. Sul piano giuridico, appena il telefono si avvia quell&#x27;acquisto si spezza in due.</p>
+<p>L&#x27;hardware fisico ti appartiene al cento per cento ai sensi dell&#x27;articolo 832 del Codice Civile: puoi usarlo, smontarlo, rivenderlo o chiuderlo in un cassetto <sup class="cite">[1]</sup>. Il firmware di avvio e il sistema operativo preinstallati restano invece al produttore e al gestore dell&#x27;ecosistema, che te li concedono solo in licenza d&#x27;uso tramite un contratto standard scritto da loro (<em>End-User License Agreement</em>, EULA) <sup class="cite">[2]</sup>. Chi controlla quel software continua così a decidere come puoi usare l&#x27;oggetto che hai pagato.</p>
+<h2 id="12-il-ricatto-della-prima-accensione">1.2 Il ricatto della prima accensione</h2>
+<p>Hardware e software non possono funzionare separati. Un processore senza il codice che lo avvia è un blocco di metallo inerte, tanto che la normativa europea classifica gli smartphone come «beni con elementi digitali»: senza il software, il dispositivo fisico smette di svolgere la sua funzione <sup class="cite">[3]</sup>.</p>
+<p>Alla prima accensione questa dipendenza trasforma la configurazione guidata in una scelta obbligata. Davanti alla schermata dei termini di servizio puoi soltanto cliccare su &quot;Accetto&quot;, accettando clausole predisposte unilateralmente, raccolta di dati telemetrici e condizioni molto squilibrate rispetto alle tutele del Codice del Consumo contro le clausole vessatorie <sup class="cite">[4]</sup>.</p>
+<p>Molte licenze scrivono sulla carta che chi rifiuta i termini può restituire il dispositivo. Nei negozi, però, un cliente che ha già aperto la confezione e acceso il telefono ottiene ben raramente il rimborso per disaccordo sull&#x27;EULA. Né i produttori vendono telefoni privi di software proprietario o permettono di sostituirlo alla prima accensione: o accetti le regole dell&#x27;ecosistema, o il telefono resta fermo alla schermata iniziale.</p>
+<h2 id="13-dal-pc-aperto-al-silicio-blindato">1.3 Dal PC aperto al silicio blindato</h2>
+<p>Nel mondo dei personal computer questo scontro tra proprietà dell&#x27;hardware e controllo del software è stato affrontato sia nei tribunali sia nell&#x27;architettura delle macchine. In Italia, la Corte di Cassazione con la sentenza n. 19161/2014 ha riconosciuto a chi compra un PC con Windows preinstallato il diritto di rifiutare la licenza del sistema operativo, tenersi il computer e ottenere il rimborso del costo della licenza non voluta <sup class="cite">[5]</sup>.</p>
+<p>Traslare meccanicamente quel precedente sul rimborso ad Android regge poco sul piano giuridico. Sui PC, Windows aveva una licenza commerciale a pagamento con un valore economico separabile dal prezzo del computer. Su Android, il nucleo AOSP (<em>Android Open Source Project</em>) usa una licenza open source gratuita (Apache 2.0) e il pacchetto proprietario dei <em>Google Mobile Services</em> (GMS) non ha un prezzo al dettaglio esposto al cliente. Il vincolo su Android deriva quindi dal blocco tecnico dell&#x27;architettura, che impedisce di sostituire il sistema operativo dopo l&#x27;acquisto.</p>
+<p>Sui computer tradizionali puoi entrare nel firmware UEFI/BIOS, disattivare il <em>Secure Boot</em> o caricare le tue chiavi crittografiche personali e installare da zero Linux o qualsiasi altro sistema. Nel mercato mobile, seguendo una strada simile a quella delle console da gioco, i costruttori hanno spostato i divieti dentro i circuiti: programmano i telefoni in fabbrica per rifiutare codice privo della loro firma digitale <sup class="cite">[6]</sup> e aggiungono protezioni hardware irreversibili contro le modifiche non autorizzate <sup class="cite">[7]</sup>. Così il codice civile ti riconosce proprietario del bene, mentre il processore ti tratta da estraneo.</p>
+<div class="chapter-break"></div>
+<h1 id="capitolo-2-architettura-chiusa-bootloader-drm-e-attestazione-remota">Capitolo 2: Architettura chiusa (bootloader, DRM e attestazione remota)</h1>
+<p>Negli ultimi quindici anni i produttori hanno progettato i processori degli smartphone (<em>System-on-Chip</em>, SoC) con uno scopo preciso: impedire materialmente a chi tiene in mano il telefono di modificare o sostituire il software di basso livello.</p>
+<h2 id="21-la-catena-di-avvio-e-il-bootloader-blindato">2.1 La catena di avvio e il bootloader blindato</h2>
+<p>Quando premi il tasto di accensione, il sistema operativo parte solo dopo una sequenza di verifiche crittografiche chiamata catena di fiducia (<em>Chain of Trust</em>).</p>
+<p>Il primo programma eseguito è inciso in fabbrica in una memoria di sola lettura dentro il chip, la <em>Boot ROM</em>, che contiene le chiavi pubbliche del costruttore <sup class="cite">[8]</sup>. La Boot ROM controlla la firma digitale del primo stadio del <em>bootloader</em>: se combacia con quella ufficiale, l&#x27;avvio continua; altrimenti il telefono si blocca o si riavvia all&#x27;infinito. Ogni passaggio controlla quello successivo fino al kernel Linux, calcolando l&#x27;impronta crittografica (<em>hash</em>) delle partizioni di sistema e confrontandola con le firme salvate nella partizione <code>vbmeta</code> <sup class="cite">[9]</sup>.</p>
+<p>Finché il bootloader resta bloccato, non puoi avviare un kernel compilato da te né installare un altro sistema operativo. Il principio tecnico è identico al <em>Secure Boot</em> dei PC, ma cambia chi tiene le chiavi: sul computer decide il proprietario nel BIOS; sullo smartphone comanda il fabbricante. Alcuni marchi vietano del tutto lo sblocco. Con l&#x27;aggiornamento <strong>One UI 8</strong>, Samsung è andata oltre: ha rimosso la logica di sblocco OEM direttamente dal codice del bootloader, richiudendo i dispositivi già sbloccati e impedendo il ritorno alle versioni precedenti. Altri produttori concedono lo sblocco solo dopo trafile arbitrarie, tra account obbligatori, richieste inviate ai server aziendali, attese di settimane e approvazioni revocabili. Solo pochi produttori lasciano ancora sbloccare il bootloader in locale senza trafile, e ancora più rari sono i telefoni (come i Google Pixel e i modelli Fairphone compatibili) che supportano davvero il caricamento di chiavi personali dell&#x27;utente (<code>avb_custom_key</code>), consentendo di richiudere il bootloader con un sistema operativo alternativo <sup class="cite">[10]</sup>. Proprio per rompere la dipendenza dai soli Pixel, il 2 marzo 2026 al Mobile World Congress di Barcellona la fondazione <strong>GrapheneOS</strong> ha annunciato una collaborazione pluriennale con <strong>Motorola</strong> per portare il supporto nativo su nuovi dispositivi dal 2027.</p>
+<p>Anche quando lo sblocco riesce, l&#x27;industria sposta il blocco un gradino più su: il telefono si avvia con il tuo sistema operativo, segna la modifica nei registri interni e ti esclude dai servizi quotidiani.</p>
+<h2 id="22-un-processore-diviso-in-due-trustzone-tee-ed-efuse">2.2 Un processore diviso in due: TrustZone, TEE ed eFuse</h2>
+<p>Sui computer desktop tradizionali, avere i permessi di amministratore (<em>root</em>) significa controllare ogni file e ogni area di memoria. Sugli smartphone moderni i permessi di <em>root</em> non bastano più a governare l&#x27;hardware.</p>
+<p>I processori ARM usano l&#x27;architettura <em>TrustZone</em>, che separa fisicamente chip e memoria in due spazi isolati <sup class="cite">[11]</sup>. Nella &quot;superficie&quot; (<em>Rich Execution Environment</em>, REE) girano il kernel Linux, Android e le tue app. Nel &quot;sottosuolo&quot; (<em>Trusted Execution Environment</em>, TEE) gira invece un mini-sistema operativo autonomo con memoria dedicata e chiavi private che il kernel principale non può leggere né toccare <sup class="cite">[12]</sup>. Quando ottieni il <em>root</em> o installi una custom ROM, amministri solo la superficie; i circuiti stessi impediscono al tuo sistema operativo di entrare nel TEE.</p>
+<p>A sorvegliare questo confine su molti dispositivi intervengono gli <em>eFuse</em>, microscopici fusibili elettronici scrivibili una volta sola (<em>One-Time Programmable</em>) dentro il SoC <sup class="cite">[13]</sup>. Il caso più noto è il <em>Knox Warranty Bit</em> sui Samsung: appena avvii un kernel o un bootloader non firmato da Samsung, una scarica elettrica brucia quel fusibile portando il registro hardware da <code>0x0</code> a <code>0x1</code>. Anche ripristinando il software originale e ribloccando il bootloader, il fusibile resta bruciato per sempre e funzioni come Samsung Wallet o l&#x27;Area Personale smettono di funzionare. Con l&#x27;eliminazione dello sblocco OEM in One UI 8, Samsung ha chiuso anche questa strada fin dall&#x27;avvio.</p>
+<h2 id="23-lattestazione-remota-quando-il-telefono-fa-la-spia-contro-il-proprietario">2.3 L&#x27;attestazione remota: quando il telefono fa la spia contro il proprietario</h2>
+<p>Anche rinunciando alle app del costruttore, entra in gioco il filtro più esteso del mercato mobile: l&#x27;attestazione remota (<em>Remote Attestation</em>).</p>
+<p>Per impedire che il sistema operativo risponda localmente ai controlli delle app, la verifica avviene dentro il TEE o un chip dedicato (<em>Secure Element</em> / <em>StrongBox</em>) <sup class="cite">[14]</sup>, dove in fabbrica viene salvata una chiave privata inestraibile certificata dal produttore del processore. Ogni volta che un&#x27;app bancaria, un portafoglio digitale o un servizio pubblico interroga Google <em>Play Integrity</em> o <em>Key Attestation</em> <sup class="cite">[15]</sup>, il server remoto invia una sfida casuale (<em>nonce</em>). Il chip di sicurezza legge lo stato del bootloader e le firme di avvio, firma crittograficamente il resoconto e lo spedisce ai server esterni.</p>
+<p>Tu, proprietario del telefono, non puoi leggere né modificare quella chiave privata. Se il sistema installato non rientra tra quelli certificati dall&#x27;ecosistema commerciale, partono i blocchi a catena: le app bancarie rifiutano l&#x27;accesso, i pagamenti contactless si fermano, i servizi pubblici segnalano un dispositivo &quot;compromesso&quot; e i sistemi DRM come <em>Widevine</em> declassano i video dall&#x27;alta definizione hardware (L1) alla bassa definizione software (L3) anche sugli abbonamenti che paghi regolarmente <sup class="cite">[16]</sup>.</p>
+<p>I criteri di conformità e i server di verifica appartengono a Google (tramite CTS e certificazione GMS) <sup class="cite">[17]</sup> o ad Apple. Nessun ente indipendente può certificare come sicuro un sistema operativo alternativo fuori da questo perimetro.</p>
+<p>Il caso di <strong>GrapheneOS</strong> mostra questo cortocircuito nei fatti <sup class="cite">[18]</sup>. GrapheneOS è un sistema open source costruito espressamente per la sicurezza: non concede permessi di <em>root</em> alle app, permette di ribloccare il bootloader con chiavi verificate tramite <code>avb_custom_key</code> e integra protezioni contro gli exploit di memoria molto più dure di quelle commerciali. Eppure Google <em>Play Integrity</em> gli nega la certificazione <code>MEETS_DEVICE_INTEGRITY</code> perché manca il pacchetto proprietario di Google. Uno smartphone aggiornato e blindato viene così respinto come insicuro, mentre un telefono economico abbandonato dal produttore da anni, pieno di falle note ma con il software di fabbrica, supera ogni controllo.</p>
+
+<figure class="diagram-card">
+  <figcaption><strong>Figura 1.</strong> Confronto tra catena di fiducia chiusa (controllata dal costruttore) e modello aperto con chiavi crittografiche personali (<code>avb_custom_key</code>).</figcaption>
+  <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Catena di fiducia chiusa vs chiavi personali">
+    <rect x="10" y="10" width="740" height="118" rx="10" fill="#FDF3F2" stroke="#E5B8B3" stroke-width="1.5"/>
+    <text x="26" y="34" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#9E241B">Modello attuale: catena chiusa dal produttore</text>
+    <rect x="26" y="48" width="142" height="58" rx="7" fill="#FFFFFF" stroke="#C98982" stroke-width="1.2"/>
+    <text x="97" y="72" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1A1A19">Boot ROM (silicio)</text>
+    <text x="97" y="90" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#555550">Chiavi di fabbrica fisse</text>
+    <path d="M 168 77 L 194 77" stroke="#B83227" stroke-width="2" marker-end="url(#arrowRed)"/>
+    <rect x="196" y="48" width="152" height="58" rx="7" fill="#FFFFFF" stroke="#C98982" stroke-width="1.2"/>
+    <text x="272" y="72" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1A1A19">Bootloader blindato</text>
+    <text x="272" y="90" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#555550">Verifica firme OEM</text>
+    <path d="M 348 77 L 374 77" stroke="#B83227" stroke-width="2" marker-end="url(#arrowRed)"/>
+    <rect x="376" y="48" width="168" height="58" rx="7" fill="#FFFFFF" stroke="#C98982" stroke-width="1.2"/>
+    <text x="460" y="72" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1A1A19">OS alternativo?</text>
+    <text x="460" y="90" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#9E241B">Bloccato o eFuse 0x1</text>
+    <path d="M 544 77 L 570 77" stroke="#B83227" stroke-width="2" marker-end="url(#arrowRed)"/>
+    <rect x="572" y="48" width="162" height="58" rx="7" fill="#B83227"/>
+    <text x="653" y="72" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Attestazione fallita</text>
+    <text x="653" y="90" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#FCEAEA">App banche e Stato bloccate</text>
+
+    <rect x="10" y="148" width="740" height="122" rx="10" fill="#F0F5FA" stroke="#B4C6DC" stroke-width="1.5"/>
+    <text x="26" y="172" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1B365D">Modello aperto (stile PC / UEFI): sicurezza sotto il controllo del proprietario</text>
+    <rect x="26" y="186" width="142" height="62" rx="7" fill="#FFFFFF" stroke="#7E9EC2" stroke-width="1.2"/>
+    <text x="97" y="210" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1A1A19">Sblocco locale</text>
+    <text x="97" y="228" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#555550">Conferma fisica + Wipe</text>
+    <path d="M 168 217 L 194 217" stroke="#1B365D" stroke-width="2" marker-end="url(#arrowBlue)"/>
+    <rect x="196" y="186" width="168" height="62" rx="7" fill="#FFFFFF" stroke="#7E9EC2" stroke-width="1.2"/>
+    <text x="280" y="210" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1A1A19">User Key Enrollment</text>
+    <text x="280" y="228" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#555550">Chiave avb_custom_key</text>
+    <path d="M 364 217 L 390 217" stroke="#1B365D" stroke-width="2" marker-end="url(#arrowBlue)"/>
+    <rect x="392" y="186" width="164" height="62" rx="7" fill="#FFFFFF" stroke="#7E9EC2" stroke-width="1.2"/>
+    <text x="474" y="210" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1A1A19">Bootloader richiuso</text>
+    <text x="474" y="228" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#1B365D">Verified Boot integro</text>
+    <path d="M 556 217 L 582 217" stroke="#1B365D" stroke-width="2" marker-end="url(#arrowBlue)"/>
+    <rect x="584" y="186" width="150" height="62" rx="7" fill="#1B365D"/>
+    <text x="659" y="210" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Sicuro e libero</text>
+    <text x="659" y="228" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#DCE8F5">Nessun eFuse bruciato</text>
+
+    <defs>
+      <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83227"/>
+      </marker>
+      <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D"/>
+      </marker>
+    </defs>
+  </svg>
+</figure>
+
+<h2 id="24-il-ribaltamento-del-modello-di-sicurezza-lutente-trattato-come-un-hacker">2.4 Il ribaltamento del modello di sicurezza: l&#x27;utente trattato come un hacker</h2>
+<p>La sicurezza informatica è nata per proteggere il proprietario del computer dagli attacchi esterni. Sui PC tradizionali l&#x27;amministratore governa la macchina e le difese tengono fuori virus e intrusi.</p>
+<p>Con il <em>Trusted Computing</em> applicato ai dispositivi di massa, analizzato criticamente già nel 2003 da Ross Anderson <sup class="cite">[19]</sup> e poi da Cory Doctorow <sup class="cite">[20]</sup>, i produttori hanno rovesciato questo principio. Il sistema si difende anche da chi ha comprato il dispositivo, trattando il legittimo proprietario come un potenziale aggressore da cui proteggere gli interessi della piattaforma.</p>
+<p>Le parole usate dall&#x27;industria raccontano bene questo capovolgimento. Se sul tuo portatile prendi i permessi di amministratore, gestisci il tuo computer; se fai la stessa cosa sul telefono, il sistema lo dichiara &quot;manomesso&quot; (<em>tampered</em>). Anche &quot;fiducia&quot; (<em>trust</em>) ha cambiato padrone: per l&#x27;industria un dispositivo &quot;fidato&quot; è un terminale di cui le aziende possono fidarsi perché sanno che disobbedirà a chi lo ha pagato.</p>
+<div class="chapter-break"></div>
+<h1 id="capitolo-3-cittadinanza-digitale-e-vincoli-di-piattaforma-cie-spid-e-servizi-pubblici">Capitolo 3: Cittadinanza digitale e vincoli di piattaforma (CIE, SPID e servizi pubblici)</h1>
+<p>Finché un blocco software ti impedisce di guardare un film in HD su una piattaforma privata, la questione resta un litigio commerciale tra cliente e fornitore. Il problema cambia scala quando tocca i diritti di cittadinanza e l&#x27;accesso ai servizi pubblici.</p>
+<p>La Pubblica Amministrazione ha spostato online quasi tutti gli sportelli: Fascicolo Sanitario Elettronico, INPS, fisco e documenti digitali passano oggi dallo smartphone. Invece di appoggiare questi servizi su standard pubblici aperti, diverse amministrazioni hanno inserito nelle proprie app i controlli privati di Google e Apple. In pratica, un cittadino italiano deve ottenere il nulla osta tecnico di due aziende private americane per dialogare con il proprio Stato.</p>
+<h2 id="31-quando-lo-stato-delega-i-controlli-alle-multinazionali">3.1 Quando lo Stato delega i controlli alle multinazionali</h2>
+<p>In Italia l&#x27;accesso ai servizi pubblici digitali passa da SPID e Carta d&#x27;Identità Elettronica (CIE), che per i livelli di sicurezza più alti richiedono applicazioni mobili come CieID o le app dei gestori accreditati <sup class="cite">[21]</sup>. A queste si è aggiunta l&#x27;App IO con l&#x27;<strong>IT Wallet</strong>, che ospita documenti legali come la patente di guida e la tessera sanitaria.</p>
+<p>Per proteggere identità e autenticazione esistono già standard internazionali aperti e verificabili come <strong>FIDO2</strong> e <strong>WebAuthn</strong>, usabili insieme al chip NFC della CIE o a chiavette fisiche indipendenti. Nello sviluppo dell&#x27;IT Wallet dentro App IO su Android, invece, PagoPA ha integrato le <em>Google Play Integrity API</em> e i controlli proprietari di attestazione, come confermato nella discussione pubblica sul repository GitHub <code>pagopa/io-app</code> (issue <code>#6327</code>) <sup class="cite">[22]</sup>. In seguito a richieste formali di accesso civico generalizzato (FOIA, D.Lgs. 33/2013) presentate da cittadini e attivisti per conoscere le valutazioni comparative dietro questa scelta, PagoPA ha difeso l&#x27;adozione di Play Integrity e DeviceCheck, opponendo dinieghi parziali o totali per ragioni di sicurezza e interessi commerciali ed escludendo l&#x27;uso della sola <em>Hardware Attestation</em> nativa proposta dagli sviluppatori di GrapheneOS. La stessa impostazione ricorre nei lavori sul portafoglio digitale europeo (<em>European Digital Identity Wallet</em>, EUDI Wallet, issue <code>#287</code>), la cui disponibilità negli Stati membri scade il <strong>24 dicembre 2026</strong> ai sensi del Regolamento <strong>eIDAS 2.0 (UE 2024/1183)</strong>, con obbligo di accettazione per banche, trasporti e grandi servizi fissato al <strong>24 dicembre 2027</strong> <sup class="cite">[23]</sup>.</p>
+<p>Il cittadino possiede un documento valido emesso dal Ministero dell&#x27;Interno, dotato di un microprocessore crittografico statale autonomo, ma per attivarlo sull&#x27;app pubblica deve passare dal controllo remoto di un&#x27;azienda privata estera sul proprio telefono.</p>
+
+<figure class="diagram-card">
+  <figcaption><strong>Figura 2.</strong> Il cortocircuito dell'IT Wallet: delega ai controlli proprietari (Play Integrity) rispetto a un'architettura pubblica basata su standard aperti.</figcaption>
+  <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flusso IT Wallet con Play Integrity vs Standard Aperti">
+    <rect x="10" y="10" width="740" height="106" rx="10" fill="#FDF3F2" stroke="#E5B8B3" stroke-width="1.5"/>
+    <text x="24" y="32" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#9E241B">Modello attuale: il documento statale dipende dal permesso di un intermediario privato</text>
+    <rect x="24" y="45" width="136" height="54" rx="7" fill="#FFFFFF" stroke="#C98982"/>
+    <text x="92" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1A1A19">Cittadino + CIE</text>
+    <text x="92" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#555550">Documento pubblico</text>
+    <path d="M 160 72 L 194 72" stroke="#B83227" stroke-width="2" marker-end="url(#arrowRed2)"/>
+    <rect x="196" y="45" width="136" height="54" rx="7" fill="#FFFFFF" stroke="#C98982"/>
+    <text x="264" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1A1A19">App IO / Wallet</text>
+    <text x="264" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#555550">Richiesta attivazione</text>
+    <path d="M 332 72 L 366 72" stroke="#B83227" stroke-width="2" marker-end="url(#arrowRed2)"/>
+    <rect x="368" y="45" width="188" height="54" rx="7" fill="#B83227"/>
+    <text x="462" y="67" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Google Play Integrity</text>
+    <text x="462" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#FCEAEA">Controllo proprietario esterno</text>
+    <path d="M 556 72 L 590 72" stroke="#B83227" stroke-width="2" marker-end="url(#arrowRed2)"/>
+    <rect x="592" y="45" width="144" height="54" rx="7" fill="#FFFFFF" stroke="#B83227" stroke-dasharray="4,3"/>
+    <text x="664" y="67" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#9E241B">OS libero = Blocco</text>
+    <text x="664" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#555550">Esclusione dal servizio</text>
+
+    <rect x="10" y="132" width="740" height="108" rx="10" fill="#F0F7F4" stroke="#A8CEBE" stroke-width="1.5"/>
+    <text x="24" y="154" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#145A3E">Soluzione (Art. 68 CAD): neutralità tecnologica e standard aperti</text>
+    <rect x="24" y="168" width="150" height="54" rx="7" fill="#FFFFFF" stroke="#6EAA92"/>
+    <text x="99" y="191" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1A1A19">Cittadino</text>
+    <text x="99" y="208" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#555550">Qualsiasi OS o browser</text>
+    <path d="M 174 195 L 210 195" stroke="#145A3E" stroke-width="2" marker-end="url(#arrowGreen2)"/>
+    <rect x="212" y="168" width="234" height="54" rx="7" fill="#FFFFFF" stroke="#6EAA92"/>
+    <text x="329" y="191" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1A1A19">FIDO2 / WebAuthn + CIE NFC</text>
+    <text x="329" y="208" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#145A3E">Verifica su chiave crittografica del cittadino</text>
+    <path d="M 446 195 L 482 195" stroke="#145A3E" stroke-width="2" marker-end="url(#arrowGreen2)"/>
+    <rect x="484" y="168" width="252" height="54" rx="7" fill="#145A3E"/>
+    <text x="610" y="191" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Accesso pubblico garantito</text>
+    <text x="610" y="208" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#DFF3EA">Nessun intermediario privato americano</text>
+
+    <defs>
+      <marker id="arrowRed2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83227"/>
+      </marker>
+      <marker id="arrowGreen2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#145A3E"/>
+      </marker>
+    </defs>
+  </svg>
+</figure>
+
+<h2 id="32-il-contrasto-con-la-costituzione-e-con-il-codice-dellamministrazione-digitale">3.2 Il contrasto con la Costituzione e con il Codice dell&#x27;Amministrazione Digitale</h2>
+<p>Legare i servizi pubblici alla certificazione privata di un produttore estero contrasta con la Costituzione e con le leggi italiane sull&#x27;informatica pubblica.</p>
+<p>L&#x27;<strong>articolo 3 della Costituzione</strong> impegna la Repubblica a rimuovere gli ostacoli economici e sociali che limitano l&#x27;uguaglianza dei cittadini <sup class="cite">[24]</sup>. Quando l&#x27;accesso a sanità, fisco e previdenza dipende da app mobili che escludono chi rifiuta i servizi proprietari di Google o Apple, lo Stato stesso introduce una barriera tecnica discriminatoria contro chi tutela la propria privacy o sceglie software libero.</p>
+<p>Il <strong>Codice dell&#x27;Amministrazione Digitale (D.Lgs. 82/2005)</strong> è ancora più esplicito <sup class="cite">[25]</sup>. L&#x27;articolo 3 riconosce ai cittadini il diritto di comunicare con la Pubblica Amministrazione in modalità digitale. L&#x27;articolo 68 impone alle amministrazioni la <strong>neutralità tecnologica</strong>, prescrivendo standard aperti e vietando la dipendenza da un singolo fornitore (<em>vendor lock-in</em>) <sup class="cite">[26]</sup>. Vincolare i documenti digitali di Stato a un&#x27;API proprietaria che impedisce l&#x27;accesso ai sistemi operativi open source contraddice apertamente queste norme.</p>
+<h2 id="33-tagliati-fuori-dalla-vita-quotidiana-banche-studio-e-lavoro">3.3 Tagliati fuori dalla vita quotidiana: banche, studio e lavoro</h2>
+<p>Lo stesso meccanismo si ripete con forza ancora maggiore in banca. La direttiva europea sui pagamenti PSD2 ha introdotto l&#x27;autenticazione forte del cliente (<em>Strong Customer Authentication</em>, SCA) per accedere ai conti e autorizzare i bonifici <sup class="cite">[27]</sup>. La norma europea non ha mai vietato le chiavette fisiche indipendenti, ma quasi tutte le banche le hanno tolte di mezzo o rese a pagamento per risparmiare, scaricando ogni conferma sull&#x27;app per smartphone.</p>
+<p>Oggi, anche se entri nel sito della banca dal browser del tuo computer fisso, il bonifico resta bloccato finché non lo autorizzi dall&#x27;app sul telefono. Poiché quasi tutte le app bancarie usano <em>Play Integrity</em> o librerie anti-root legate ai servizi Google, chi installa un sistema operativo alternativo o sblocca il bootloader perde anche l&#x27;operatività via web sul proprio conto, in possibile contrasto con la direttiva europea 2014/92/UE sull&#x27;accesso non discriminatorio a un conto di pagamento di base <sup class="cite">[28]</sup>.</p>
+<p>Lo stesso blocco colpisce i trasporti locali, i portali universitari e le app aziendali per timbrare il cartellino o confermare gli accessi. Scegliere quale sistema operativo installare su un telefono pagato con i propri soldi produce così l&#x27;esclusione da servizi quotidiani essenziali.</p>
+<div class="chapter-break"></div>
+<h1 id="capitolo-4-mercato-bloccato-obsolescenza-e-riparazioni">Capitolo 4: Mercato bloccato, obsolescenza e riparazioni</h1>
+<p>Chiudere gli smartphone non limita soltanto la libertà di chi li usa: blocca la concorrenza nel software, accorcia artificialmente la vita dei dispositivi e soffoca le riparazioni indipendenti, con pesanti costi economici e ambientali.</p>
+<h2 id="41-la-stretta-sul-sideloading-e-liniziativa-keepandroidopen">4.1 La stretta sul sideloading e l&#x27;iniziativa #KeepAndroidOpen</h2>
+<p>Per oltre dieci anni Android si è differenziato da Apple grazie al <em>sideloading</em>: chiunque poteva scaricare un file <code>.apk</code> dal sito di uno sviluppatore o da negozi alternativi come F-Droid e installarlo senza passare dal Google Play Store.</p>
+<p>Negli ultimi anni Google ha smantellato questa libertà passo dopo passo, imponendo ostacoli tecnici e psicologici documentati anche dalla Electronic Frontier Foundation (EFF) <sup class="cite">[29]</sup>. Google <em>Play Protect</em> mostra schermate rosse allarmistiche contro applicazioni open source legittime distribuite fuori dal Play Store <sup class="cite">[30]</sup>. Da Android 13, le <em>Restricted Settings</em> disattivano d&#x27;ufficio alle app esterne i permessi più sensibili, come i servizi di accessibilità o la lettura delle notifiche, bloccando gestori di password e strumenti per persone con disabilità finché l&#x27;utente non sblocca menu nascosti. Le <em>Play Integrity API</em> permettono inoltre alle app di rifiutare l&#x27;avvio se non provengono dal Play Store. Il <strong>30 settembre 2026</strong> è poi partita nei primi paesi pilota (Brasile, Indonesia, Singapore e Thailandia) la verifica obbligatoria dell&#x27;identità per chi sviluppa app Android anche fuori dal Play Store, con obbligo di registrazione e associazione dei pacchetti ed <strong>estensione globale prevista per il 2027</strong> su tutti i dispositivi certificati, lasciando alle app non verificate percorsi pieni di avvisi e blocchi.</p>
+<p>Contro queste restrizioni è nata la campagna internazionale <strong>#KeepAndroidOpen</strong>, sostenuta da F-Droid, dalla EFF e da progetti diffusi presso il grande pubblico come <strong>VLC</strong> e <strong>Proton</strong> <sup class="cite">[30]</sup>. In Europa queste pratiche si scontrano con il <strong>Digital Markets Act (Regolamento UE 2022/1925)</strong> <sup class="cite">[31]</sup>: avendo designato Alphabet come <em>gatekeeper</em> per Android e Google Play, l&#x27;articolo 6, paragrafo 4 del regolamento obbliga l&#x27;azienda a permettere l&#x27;installazione e l&#x27;uso effettivo di app e store di terze parti, ammettendo solo misure di sicurezza strettamente proporzionate.</p>
+<h2 id="42-lobsolescenza-software-programmata-e-i-rifiuti-elettronici">4.2 L&#x27;obsolescenza software programmata e i rifiuti elettronici</h2>
+<p>Un computer fisso o portatile resta in uso finché l&#x27;hardware regge i programmi che ti servono. Uno smartphone muore invece quasi sempre a tavolino quando il produttore smette di aggiornarlo. Schermi OLED, memorie flash e processori a 4 o 5 nanometri durerebbero senza problemi 8-10 anni per gli usi quotidiani, ma in Europa la vita media di uno smartphone si ferma a <strong>3-4 anni</strong> <sup class="cite">[32]</sup>.</p>
+<p>La causa sta nel modo in cui vengono gestiti i driver. Sui PC gli standard condivisi permettono di integrare i driver dentro il kernel Linux ufficiale (<em>mainline</em>), così puoi installare un sistema aggiornato anche su un portatile di dieci anni fa. Sui telefoni, i produttori di chip come Qualcomm o MediaTek e gli assemblatori usano versioni modificate e chiuse chiamate <em>downstream kernel</em>, legate a pacchetti di driver proprietari (<em>Board Support Packages</em>, BSP). Appena finisce il supporto commerciale per un modello, il telefono rimane fermo a un vecchio kernel. Poco dopo le app delle banche e dello Stato alzano la versione minima richiesta o irrigidiscono <em>Play Integrity</em>, rendendo inutilizzabile un telefono fisicamente sano. Il bootloader bloccato impedisce poi alla comunità open source di salvarlo con un sistema aggiornato, come denuncia la campagna <em>Upcycling Android</em> della FSFE <sup class="cite">[33]</sup>.</p>
+<p>Gli studi sul ciclo di vita (LCA) del <strong>Fraunhofer IZM</strong> e del <strong>Joint Research Centre (JRC)</strong> della Commissione Europea mostrano il costo ecologico di questo spreco: <strong>fino all&#x27;80% delle emissioni totali di gas serra</strong> di uno smartphone si produce durante l&#x27;estrazione delle materie prime e la fabbricazione dei microchip, prima ancora della prima accensione <sup class="cite">[34]</sup>. L&#x27;Unione Europea è intervenuta con il <strong>Regolamento Ecodesign (UE) 2023/1670</strong>, che impone almeno 5 anni di aggiornamenti software dalla fine commercializzazione del modello <sup class="cite">[35]</sup>, e con la <strong>Direttiva (UE) 2024/825</strong> contro le pratiche commerciali scorrette sulla durabilità <sup class="cite">[36]</sup>. Finché i produttori manterranno bloccati i bootloader allo scadere del supporto ufficiale, continueranno però a decidere quando dovrai buttare il telefono.</p>
+
+<figure class="diagram-card">
+  <figcaption><strong>Figura 3.</strong> Il costo ambientale dell'obsolescenza software: gran parte delle emissioni avviene in fabbrica (Fraunhofer IZM / JRC), ma la vita utile media si ferma a 3-4 anni (EEA).</figcaption>
+  <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Impatto CO2 produzione vs durata vita smartphone">
+    <rect x="10" y="10" width="740" height="200" rx="10" fill="#F6F4EF" stroke="#D9D4CA" stroke-width="1.5"/>
+    <text x="28" y="38" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1A1A19">Dove si concentrano le emissioni di gas serra di uno smartphone (LCA)</text>
+    <rect x="28" y="54" width="560" height="36" rx="6" fill="#B83227"/>
+    <text x="308" y="77" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Fino all'80%: estrazione materie prime, chip e produzione</text>
+    <rect x="592" y="54" width="140" height="36" rx="6" fill="#1B365D"/>
+    <text x="662" y="77" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">~20% Uso e altro</text>
+
+    <text x="28" y="122" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1A1A19">Durata utile: hardware vs blocco software (downstream kernel + bootloader chiuso)</text>
+    <rect x="28" y="138" width="248" height="34" rx="6" fill="#B83227"/>
+    <text x="152" y="159" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">3-4 anni: vita media reale (EEA)</text>
+    <rect x="280" y="138" width="452" height="34" rx="6" fill="#E3EDE8" stroke="#145A3E" stroke-dasharray="5,3"/>
+    <text x="506" y="159" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#145A3E">Potenziale hardware: 8-10+ anni con OS libero e riparazioni possibili</text>
+    <text x="28" y="196" font-family="Segoe UI, sans-serif" font-size="11" fill="#555550">Fonti: Fraunhofer IZM / Commissione Europea JRC [34]; European Environment Agency [32].</text>
+  </svg>
+</figure>
+
+<h2 id="43-laccoppiamento-crittografico-dei-componenti-parts-pairing-e-il-blocco-della-riparazione">4.3 L&#x27;accoppiamento crittografico dei componenti (Parts Pairing) e il blocco della riparazione</h2>
+<p>Negli ultimi anni molti produttori hanno esteso i controlli crittografici anche ai ricambi fisici attraverso il <strong><em>parts pairing</em></strong> (serializzazione dei componenti) <sup class="cite">[37]</sup>.</p>
+<p>Display, batteria, fotocamere e porta di ricarica montano piccoli chip con un numero di serie unico registrato sulla scheda madre in fabbrica. Se ti cade il telefono e fai cambiare lo schermo o la batteria da un tecnico indipendente, anche usando un ricambio <strong>originale al 100%</strong> smontato da un telefono identico, il controllo crittografico fallisce. Il telefono disattiva via software funzioni come la calibrazione automatica dei colori, l&#x27;alto refresh rate, l&#x27;autofocus avanzato o il lettore d&#x27;impronte, e mostra avvisi fissi che dichiarano il pezzo «non verificabile». Per togliere i blocchi serve una procedura di calibrazione collegata ai server cloud del marchio, riservata ai soli centri autorizzati.</p>
+<p>La legge europea e quella italiana vietano ormai questi ostacoli. La <strong>Direttiva (UE) 2024/1799 sul Diritto alla Riparazione</strong> (in particolare l&#x27;articolo 5) <sup class="cite">[38]</sup> e l&#x27;Allegato II del <strong>Regolamento Ecodesign (UE) 2023/1670</strong> <sup class="cite">[39]</sup> proibiscono blocchi hardware o software ingiustificati contro ricambi usati, compatibili o rigenerati. In Italia la direttiva è stata recepita dal <strong>Decreto Legislativo 25 settembre 2026, n. 176</strong> (Gazzetta Ufficiale n. 233 del 7 ottobre 2026, in vigore dal 22 ottobre 2026), che ha modificato il Codice del Consumo estendendo di 12 mesi la garanzia legale in caso di riparazione, imponendo ai fabbricanti la riparazione fuori garanzia per prodotti tra cui smartphone e tablet, e affidando vigilanza e sanzioni all&#x27;AGCM. Resta aperto il rischio che i produttori sfruttino le eccezioni previste per «giustificazioni legittime e oggettive» per difendere forme di <em>parts pairing</em> sotto la scusa della sicurezza.</p>
+<div class="chapter-break"></div>
+<h1 id="capitolo-5-soluzioni-tecniche-e-proposte-normative">Capitolo 5: Soluzioni tecniche e proposte normative</h1>
+<p>I blocchi descritti in questo testo non servono a proteggere il proprietario del telefono: difendono modelli di business basati sul controllo delle piattaforme, sulla raccolta dei dati e sulla vendita di dispositivi nuovi. Aprire gli smartphone non obbliga a rinunciare alla sicurezza crittografica, perché le soluzioni esistono già sui personal computer e nelle leggi europee.</p>
+<h2 id="51-le-soluzioni-tecniche-e-normative-praticabili">5.1 Le soluzioni tecniche e normative praticabili</h2>
+<h3 id="1-portare-il-modello-dei-pc-sugli-smartphone-sblocco-e-chiavi-personali-user-key-enrollment">1. Portare il modello dei PC sugli smartphone: sblocco e chiavi personali (<em>User Key Enrollment</em>)</h3>
+<p>Sui computer tradizionali lo standard UEFI <em>Secure Boot</em> permette al proprietario della macchina di sostituire o affiancare le chiavi di fabbrica con le proprie chiavi crittografiche (<em>User Key Enrollment</em>), mantenendo l&#x27;intera catena di avvio verificata anche dopo aver installato Linux.</p>
+<p>Lo stesso requisito va reso obbligatorio per tutti gli smartphone venduti nell&#x27;Unione Europea. Ogni proprietario deve poter sbloccare il bootloader localmente con un semplice comando, senza autorizzazioni sui server del produttore, code di attesa né invio di dati personali. Una volta sbloccato, il chip di sicurezza deve accettare la chiave crittografica del sistema operativo scelto dall&#x27;utente (<code>avb_custom_key</code>), così da poter richiudere il bootloader mantenendo un <em>Verified Boot</em> integro <sup class="cite">[40]</sup>. Per prevenire manomissioni fisiche da parte di estranei (attacchi <em>Evil Maid</em>), il cambio di chiavi deve richiedere una conferma fisica sui tasti e cancellare in automatico le chiavi di cifratura dei dati utente (<em>Cryptographic Wipe</em>). Vanno infine vietati per legge i danneggiamenti punitivi come la bruciatura di <em>eFuse</em> o lo spegnimento di fotocamere e sensori, garantendo sempre il ripristino alle chiavi originali.</p>
+<h3 id="2-neutralità-tecnologica-della-pubblica-amministrazione-e-standard-aperti">2. Neutralità tecnologica della Pubblica Amministrazione e standard aperti</h3>
+<p>AgID, Dipartimento per la Trasformazione Digitale, PagoPA e Istituto Poligrafico e Zecca dello Stato devono rimuovere ogni dipendenza da Google <em>Play Integrity</em> e dalle attestazioni proprietarie di Apple in tutte le app pubbliche (App IO, IT Wallet, CieID, gestori SPID). La verifica dell&#x27;identità pubblica deve basarsi solo su standard internazionali aperti come <strong>WebAuthn</strong> e <strong>FIDO2</strong> <sup class="cite">[41]</sup>, collegati alle credenziali crittografiche del cittadino (chip NFC della CIE o token FIDO esterni), assicurando inoltre la piena operatività da qualsiasi browser web senza costringere all&#x27;uso di app mobili proprietarie.</p>
+<h3 id="3-stop-ai-blocchi-crittografici-sui-ricambi-e-calibrazione-libera">3. Stop ai blocchi crittografici sui ricambi e calibrazione libera</h3>
+<p>Applicando il D.Lgs. 176/2026, la Direttiva (UE) 2024/1799 e il Regolamento Ecodesign (UE) 2023/1670, le autorità devono chiarire che il <em>parts pairing</em> legato al numero di serie costituisce un ostacolo illegittimo alla riparazione. Se un componente sostituito richiede davvero una ricalibrazione tecnica (ad esempio per uniformare i colori di un display o tarare un sensore), il costruttore deve rilasciare strumenti di calibrazione locali, documentati e gratuiti, utilizzabili senza connessione ai server aziendali.</p>
+<h2 id="52-risposta-alle-obiezioni-dellindustria">5.2 Risposta alle obiezioni dell&#x27;industria</h2>
+<h3 id="obiezione-1-sbloccare-il-telefono-e-usare-sistemi-alternativi-espone-a-rischi-le-app-bancarie">Obiezione 1: «Sbloccare il telefono e usare sistemi alternativi espone a rischi le app bancarie»</h3>
+<p>Questa obiezione confonde la proprietà commerciale della piattaforma con la sicurezza applicativa. Sui sistemi mobili moderni l&#x27;isolamento tra applicazioni poggia su <em>sandboxing</em> dei processi, cifratura per singolo file (<em>File-Based Encryption</em>) e regole rigide del kernel (<em>SELinux</em>), tutte difese che funzionano a prescindere da chi abbia firmato il sistema all&#x27;avvio.</p>
+<p>Su un telefono lasciato con privilegi di <em>root</em> accessibili alle app, un malware che ottenga quei privilegi può tentare manipolazioni in memoria a runtime. La risposta conforme alla direttiva PSD2, però, non richiede di appaltare la cittadinanza economica a Google <em>Play Integrity</em>: basta basare l&#x27;autorizzazione su <strong>standard aperti (FIDO2/WebAuthn)</strong>, <strong>fattori hardware esterni o indipendenti dall&#x27;OS</strong> (token fisici, smart card, lettura NFC della CIE) e conferma crittografica sicura dei dati firmati (<em>What You See Is What You Sign</em> tramite <em>Trusted UI</em> o dispositivo dedicato). Inoltre <em>Play Integrity</em> blocca anche sistemi come GrapheneOS, che non danno permessi di <em>root</em> alle app, mantengono il bootloader richiuso con chiavi verificate e offrono difese contro gli attacchi molto superiori a quelle di tanti telefoni commerciali abbandonati senza aggiornamenti.</p>
+<h3 id="obiezione-2-lattestazione-remota-serve-a-proteggere-il-diritto-dautore-e-lo-streaming-drm">Obiezione 2: «L&#x27;attestazione remota serve a proteggere il diritto d&#x27;autore e lo streaming (DRM)»</h3>
+<p>Sacrificare la proprietà piena di un computer tascabile (art. 832 c.c.) agli interessi dei distributori di film capovolge la gerarchia dei diritti. Va inoltre distinto un contratto commerciale privato da un servizio pubblico o essenziale: se una piattaforma video decide di ridurre la risoluzione su dispositivi privi di certificazione Widevine L1, compie una scelta commerciale discutibile ma limitata al proprio abbonamento; usare lo stesso meccanismo per sbarrare l&#x27;accesso a documenti di Stato, sanità o conto corrente trasforma un filtro per il copyright in un blocco civile.</p>
+<h3 id="obiezione-3-chi-cambia-sistema-operativo-è-una-minoranza-trascurabile-non-serve-legiferare">Obiezione 3: «Chi cambia sistema operativo è una minoranza trascurabile, non serve legiferare»</h3>
+<p>Dire che quasi nessuno installa sistemi operativi alternativi quando il settore fa di tutto per renderli inutilizzabili è un argomento circolare. La maggior parte degli utenti rinuncia in partenza perché sa che sbloccare il telefono significa perdere banca, pagamenti contactless e identità digitale.</p>
+<p>Nel diritto europeo della concorrenza (art. 102 TFUE e <em>Digital Markets Act</em>), la contendibilità di un mercato si tutela eliminando le barriere tecniche che impediscono ai concorrenti di nascere, indipendentemente dalla quota di chi resiste oggi fuori dal monopolio <sup class="cite">[42]</sup>. Nei servizi pubblici, inoltre, l&#x27;uguaglianza davanti alla legge (art. 3 Cost.) e la neutralità tecnologica (art. 68 CAD) valgono per ogni singolo cittadino.</p>
+<h2 id="53-proposte-concrete-per-le-autorità-di-regolazione">5.3 Proposte concrete per le Autorità di regolazione</h2>
+<table class="policy-table"><thead><tr><th>Autorità / Istituzione</th><th>Ambito di intervento</th><th>Base normativa principale</th><th>Azione concreta richiesta</th></tr></thead><tbody><tr><td><strong>AGCM (Antitrust)</strong></td><td>Garanzia legale, <em>tying</em> software e <em>parts pairing</em></td><td>D.Lgs. 206/2005 (artt. 20-22, 33, e modifiche ex D.Lgs. 176/2026) <sup class="cite">[4, 38, 43]</sup>; L. 287/1990 art. 3 <sup class="cite">[44]</sup>; L. 192/1998 art. 9 <sup class="cite">[45]</sup></td><td>Vietare la decadenza automatica della garanzia hardware dopo lo sblocco del bootloader (salvo prova del nesso causale a carico del produttore); sanzionare gli ostacoli alla rimozione del software preinstallato (<em>tying</em> dei servizi proprietari) e l&#x27;uso restrittivo del <em>parts pairing</em> contro i riparatori indipendenti.</td></tr>
+<tr><td><strong>AgID e Dipartimento per la Trasformazione Digitale</strong></td><td>App IO / IT Wallet, CieID, SPID ed EUDI Wallet</td><td>D.Lgs. 82/2005 (CAD artt. 3 e 68) <sup class="cite">[25, 26]</sup>; Costituzione art. 3 <sup class="cite">[24]</sup></td><td>Emanare linee guida vincolanti per eliminare la dipendenza da <em>Play Integrity</em> e attestazioni proprietarie nelle app pubbliche; imporre autenticazione su standard aperti (FIDO2/WebAuthn, CIE NFC) e piena parità d&#x27;accesso via browser web.</td></tr>
+<tr><td><strong>Garante per la Protezione dei Dati Personali</strong></td><td>Minimizzazione dati, telemetria forzata e tracciamento hardware</td><td>Regolamento (UE) 2016/679 (GDPR artt. 5, 6, 25)</td><td>Valutare la liceità dell&#x27;obbligo indiretto di usare app mobili proprietarie al posto del browser web e limitare la lettura continua di identificativi hardware permanenti (stato <em>eFuse</em>, registri TEE, seriali dei componenti) priva di base giuridica proporzionata.</td></tr>
+<tr><td><strong>Commissione Europea</strong></td><td>Sideloading, <em>User Key Enrollment</em> e Diritto alla Riparazione</td><td>Digital Markets Act (Reg. UE 2022/1925, art. 6 § 4) <sup class="cite">[31]</sup>; Reg. (UE) 2023/1670 <sup class="cite">[35, 39]</sup>; Dir. (UE) 2024/1799 <sup class="cite">[38]</sup></td><td>Applicare l&#x27;art. 6 § 4 DMA contro gli ostacoli al sideloading (<em>Play Protect</em>, <em>Restricted Settings</em>, verifiche sull&#x27;origine); promuovere l&#x27;obbligo di sblocco e <em>User Key Enrollment</em> (<code>avb_custom_key</code>); chiarire l&#x27;illegittimità del <em>parts pairing</em> e imporre strumenti di calibrazione gratuiti.</td></tr></tbody></table>
+<div class="colophon-box">
+<h2 id="nota-metodologica-e-sviluppi-futuri">Nota metodologica e sviluppi futuri</h2>
+<p><strong>Nota editoriale:</strong> La revisione strutturale e stilistica di questo testo è stata supportata da strumenti di elaborazione linguistica (LLM); tesi, analisi tecnico-giuridica, fonti e responsabilità dei contenuti restano esclusivamente dell&#x27;autore.</p>
+<p><strong>Revisioni della versione 2.0 (Dicembre 2026):</strong> rispetto alla versione 1.0 (Ottobre 2026), questa edizione precisa la differenza giuridica tra licenze commerciali PC (Cass. 19161/2014) e bundling AOSP/GMS su Android, corregge e rafforza l&#x27;argomentazione su PSD2 e FIDO2, aggiorna i riferimenti sullo sblocco del bootloader (rimozione in Samsung One UI 8 e partnership GrapheneOS/Motorola), riporta le risposte FOIA di PagoPA e le scadenze eIDAS 2.0 (24 dicembre 2026 e 24 dicembre 2027), precisa il calendario 2026/2027 della verifica sviluppatori Google sul sideloading, integra il recepimento italiano della Direttiva Right to Repair (<strong>D.Lgs. 25 settembre 2026, n. 176</strong>) e snellisce il testo rimuovendo i pattern stilistici ripetitivi.</p>
+<p><strong>Sviluppi futuri:</strong> il passo successivo prevede un censimento empirico aperto e riproducibile delle applicazioni pubbliche e bancarie italiane (App IO, CieID, principali gestori SPID, banche e servizi regionali) per documentare l&#x27;uso di <em>Play Integrity</em>, il funzionamento su Android privo di GMS e la disponibilità di alternative complete via browser web.</p>
+</div>
+<div class="chapter-break"></div>
+<h1 id="archivio-fonti-e-riferimenti">Archivio fonti e riferimenti</h1>
+<h3 id="capitolo-1">Capitolo 1</h3>
+<p class="bib-item"><span class="bib-num">[1]</span> <strong>Codice Civile Italiano:</strong> <a href="https://www.brocardi.it/codice-civile/libro-terzo/titolo-ii/capo-i/art832.html">Articolo 832 (Contenuto del diritto di proprietà)</a>.</p>
+<p class="bib-item"><span class="bib-num">[2]</span> <strong>Parlamento Europeo e Consiglio:</strong> <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32009L0024">Direttiva 2009/24/CE sulla tutela giuridica dei programmi per elaboratore</a>.</p>
+<p class="bib-item"><span class="bib-num">[3]</span> <strong>Parlamento Europeo e Consiglio:</strong> <a href="https://eur-lex.europa.eu/eli/dir/2019/771/oj?locale=it">Direttiva (UE) 2019/771 sui contratti di vendita di beni (art. 2, punto 5: beni con elementi digitali)</a> <em>(recepita in Italia dal D.Lgs. 170/2021 che ha modificato l&#x27;art. 128 del Codice del Consumo)</em>.</p>
+<p class="bib-item"><span class="bib-num">[4]</span> <strong>Codice del Consumo (D.Lgs. 206/2005):</strong> <a href="https://www.brocardi.it/codice-del-consumo/parte-iii/titolo-i/art33.html">Articolo 33 (Clausole vessatorie nel contratto tra professionista e consumatore)</a>.</p>
+<p class="bib-item"><span class="bib-num">[5]</span> <strong>Corte Suprema di Cassazione, sentenza dell&#x27;11 settembre 2014, n. 19161:</strong> Testo integrale e sintesi sul rimborso del sistema operativo preinstallato (archivio ADUC: <a href="https://www.aduc.it/generale/files/file/allegati/cassazione-rimborso-windows.pdf">documento PDF</a> e <a href="https://www.aduc.it/comunicato/sistema+operativo+windows+indesiderato+cassazione_22477.php">comunicato</a>).</p>
+<p class="bib-item"><span class="bib-num">[6]</span> <strong>Android Open Source Project (AOSP):</strong> <a href="https://source.android.com/docs/security/features/verifiedboot/avb?hl=it">Android Verified Boot (AVB) Architecture</a>. Documentazione ufficiale sul controllo crittografico della catena di avvio e sulla verifica delle partizioni.</p>
+<p class="bib-item"><span class="bib-num">[7]</span> <strong>Samsung Knox Documentation:</strong> <a href="https://docs.samsungknox.com/admin/fundamentals/whitepaper/samsung-knox-mobile-security/system-security/hw-backed-security/">Hardware-Backed Security &amp; Knox Warranty Bit</a>. Specifiche tecniche sul fusibile elettronico monouso (<em>e-fuse / OTP</em>) che scatta in modo irreversibile da <code>0</code> a <code>1</code> quando rileva l&#x27;avvio di un software o di un kernel non autorizzato.</p>
+<h3 id="capitolo-2">Capitolo 2</h3>
+<p class="bib-item"><span class="bib-num">[8]</span> <strong>ARM Limited:</strong> <a href="https://support.arm.com/documentation/dai0527/a/">Bare-metal Boot Code for ARMv8-A Processors</a>. Documentazione ufficiale dell&#x27;architettura ARM sulla sequenza di avvio a partire dalla Boot ROM primaria (<em>Reset Vector</em> e <em>Trusted Boot</em>).</p>
+<p class="bib-item"><span class="bib-num">[9]</span> <strong>Android Open Source Project (AOSP):</strong> <a href="https://source.android.com/docs/security/features/verifiedboot/boot-flow?hl=it">Verified Boot Flow and Partitions Verification</a>. Specifica tecnica sulla verifica crittografica a catena delle partizioni durante l&#x27;avvio.</p>
+<p class="bib-item"><span class="bib-num">[10]</span> <strong>Android Open Source Project (AOSP):</strong> <a href="https://source.android.com/docs/security/features/verifiedboot/device-state?hl=it">Managing the Root of Trust (Custom AVB Keys)</a>. Documentazione ufficiale che descrive il comando standard <code>fastboot flash avb_custom_key</code> per caricare chiavi crittografiche personali sui dispositivi che supportano una Root of Trust alternativa.</p>
+<p class="bib-item"><span class="bib-num">[11]</span> <strong>ARM Limited:</strong> <a href="https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Learn%20the%20Architecture/TrustZone%20for%20Armv8-A.pdf">TrustZone Technology for Armv8-A</a>. Documentazione ufficiale sull&#x27;isolamento hardware della memoria tra Normal World (Non-secure) e Secure World.</p>
+<p class="bib-item"><span class="bib-num">[12]</span> <strong>GlobalPlatform:</strong> <a href="https://globalplatform.org/wp-content/uploads/2022/05/GPD_SPE_009-GPD_TEE_SystemArchitecture_v1.3_PublicRelease_signed.pdf">TEE System Architecture Specification</a>. Standard industriale sui requisiti di isolamento e funzionamento degli ambienti Trusted Execution Environment (TEE).</p>
+<p class="bib-item"><span class="bib-num">[13]</span> <strong>Samsung Electronics:</strong> <a href="https://docs.samsungknox.com/admin/fundamentals/whitepaper/samsung-knox-mobile-security/system-security/hw-backed-security/">Samsung Knox Mobile Security Whitepaper: Hardware-Backed Security</a>. Specifica tecnica sui fusibili elettronici (One-Time Programmable / eFuse) e sulla disattivazione permanente delle funzioni legate a Knox.</p>
+<p class="bib-item"><span class="bib-num">[14]</span> <strong>Android Open Source Project (AOSP):</strong> <a href="https://source.android.com/docs/security/features/keystore?hl=it">Hardware-backed Keystore and StrongBox Keymaster</a>. Documentazione ufficiale sui moduli di sicurezza hardware e sull&#x27;isolamento crittografico delle chiavi.</p>
+<p class="bib-item"><span class="bib-num">[15]</span> <strong>Google Developers:</strong> <a href="https://developer.android.com/google/play/integrity/overview?hl=it">Play Integrity API Overview</a>. Documentazione tecnica sul funzionamento dei controlli di integrità firmati dall&#x27;hardware e sui livelli <code>MEETS_DEVICE_INTEGRITY</code> e <code>MEETS_STRONG_INTEGRITY</code>.</p>
+<p class="bib-item"><span class="bib-num">[16]</span> <strong>Android Open Source Project (AOSP):</strong> <a href="https://source.android.com/docs/core/media/drm?hl=it">Modular DRM and Widevine Security Levels</a>. Specifica tecnica sui livelli di sicurezza DRM e sulla differenza tra decrittazione gestita nel TEE (Livello L1) e declassamento via software (Livello L3).</p>
+<p class="bib-item"><span class="bib-num">[17]</span> <strong>Google / Open Handset Alliance:</strong> <a href="https://source.android.com/docs/compatibility/cdd?hl=it">Android Compatibility Definition Document (CDD) &amp; Compatibility Test Suite (CTS)</a>. Requisiti con cui Google stabilisce quali dispositivi e sistemi operativi possono ottenere la certificazione per i Google Mobile Services (GMS) e superare le verifiche di attestazione remota.</p>
+<p class="bib-item"><span class="bib-num">[18]</span> <strong>GrapheneOS Project:</strong> <a href="https://grapheneos.org/articles/attestation-compatibility-guide">Attestation and Verified Boot Architecture</a>. Documentazione tecnica sull&#x27;uso di chiavi AVB personalizzate con bootloader ribloccato e sui limiti imposti dai controlli proprietari di Play Integrity.</p>
+<p class="bib-item"><span class="bib-num">[19]</span> <strong>Ross Anderson (University of Cambridge):</strong> <a href="https://www.cl.cam.ac.uk/archive/rja14/tcpa-faq.html">&#x27;Trusted Computing&#x27; Frequently Asked Questions</a> (2003). Analisi storica sul ribaltamento del concetto di fiducia informatica e sull&#x27;uso della crittografia hardware per togliere al proprietario del computer il controllo sul software.</p>
+<p class="bib-item"><span class="bib-num">[20]</span> <strong>Cory Doctorow:</strong> <a href="https://youtu.be/HUEvRyemKSg?si=SAFIU8EPaNtVbNsk">The Coming War on General Purpose Computing</a>. Intervento al 28° Chaos Communication Congress (28C3, 2011) sul passaggio dai computer universali ai dispositivi chiusi e controllati dai produttori.</p>
+<h3 id="capitolo-3">Capitolo 3</h3>
+<p class="bib-item"><span class="bib-num">[21]</span> <strong>Istituto Poligrafico e Zecca dello Stato (IPZS):</strong> <a href="https://github.com/italia/cieid-android-sdk">CieID Mobile Application Architecture</a>. Repository ufficiale dell&#x27;SDK e del codice sorgente per l&#x27;autenticazione tramite Carta d&#x27;Identità Elettronica su Android.</p>
+<p class="bib-item"><span class="bib-num">[22]</span> <strong>PagoPA S.p.A.:</strong> <a href="https://github.com/pagopa/io-app/issues/6327">Issue #6327 sul repository ufficiale GitHub pagopa/io-app</a>. Discussione pubblica che conferma l&#x27;uso delle Play Integrity API e della Key Attestation per bloccare l&#x27;attivazione dei documenti nell&#x27;IT Wallet sui dispositivi sbloccati o con sistemi non certificati da Google.</p>
+<p class="bib-item"><span class="bib-num">[23]</span> <strong>Unione Europea &amp; EUDI Wallet:</strong> <a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj?locale=it">Regolamento (UE) 2024/1183 (eIDAS 2.0)</a> (disponibilità obbligatoria del portafoglio digitale europeo negli Stati membri entro il 24 dicembre 2026 e obbligo di accettazione per i soggetti regolati entro il 24 dicembre 2027) e <a href="https://github.com/eu-digital-identity-wallet/eudi-app-android-wallet-ui/issues/287">Issue #287 sul repository ufficiale GitHub eu-digital-identity-wallet/eudi-app-android-wallet-ui</a> sui controlli Play Integrity nei portafogli di identità digitale europei e nazionali.</p>
+<p class="bib-item"><span class="bib-num">[24]</span> <strong>Costituzione della Repubblica Italiana:</strong> <a href="https://www.senato.it/istituzione/la-costituzione/principi-fondamentali/articolo-3">Articolo 3 (Principio di uguaglianza formale e sostanziale)</a>. Compito della Repubblica di rimuovere gli ostacoli economici e sociali che limitano l&#x27;uguaglianza dei cittadini e la partecipazione alla vita del Paese.</p>
+<p class="bib-item"><span class="bib-num">[25]</span> <strong>Decreto Legislativo 7 marzo 2005, n. 82:</strong> <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-03-07;82">Codice dell&#x27;Amministrazione Digitale (CAD), Art. 3 (Diritto all&#x27;uso delle tecnologie)</a>. Norma che garantisce a tutti i cittadini il diritto di accedere ai servizi della Pubblica Amministrazione in modalità digitale.</p>
+<p class="bib-item"><span class="bib-num">[26]</span> <strong>Decreto Legislativo 7 marzo 2005, n. 82:</strong> <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-03-07;82">Codice dell&#x27;Amministrazione Digitale (CAD), Art. 68 (Analisi comparativa delle soluzioni e neutralità tecnologica)</a>. Obbligo per la Pubblica Amministrazione di garantire la neutralità tecnologica, usare standard aperti ed evitare la dipendenza da un singolo fornitore.</p>
+<p class="bib-item"><span class="bib-num">[27]</span> <strong>Parlamento Europeo e Consiglio:</strong> <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32015L2366">Direttiva (UE) 2015/2366 sui servizi di pagamento nel mercato interno (PSD2)</a>. Normativa europea che introduce l&#x27;obbligo di autenticazione forte del cliente (SCA, Art. 97), applicata dalla maggior parte delle banche tramite le proprie app per smartphone.</p>
+<p class="bib-item"><span class="bib-num">[28]</span> <strong>Parlamento Europeo e Consiglio:</strong> <a href="https://www.astrid-online.it/static/upload/Dire/Directive_Payment-Accounts_23_07_14.pdf">Direttiva 2014/92/UE sull&#x27;accesso al conto di pagamento con caratteristiche di base</a> <em>(recepita in Italia dal D.Lgs. 37/2017)</em>. Norma che garantisce a tutti i consumatori il diritto di accedere e operare su un conto di pagamento di base senza discriminazioni.</p>
+<h3 id="capitolo-4">Capitolo 4</h3>
+<p class="bib-item"><span class="bib-num">[29]</span> <strong>Electronic Frontier Foundation (EFF):</strong> <a href="https://www.eff.org/deeplinks/2025/11/application-gatekeeping-ever-expanding-pathway-internet-censorship">Application Gatekeeping: An Ever-Expanding Pathway to Internet Censorship</a>. Analisi sulle crescenti restrizioni introdotte per ostacolare il sideloading e l&#x27;installazione di software indipendente.</p>
+<p class="bib-item"><span class="bib-num">[30]</span> <strong>F-Droid / Open Source Community:</strong> <a href="https://keepandroidopen.org/it/">Keep Android Open Campaign Declaration</a>. Appello e documentazione tecnica promossa da F-Droid e dalla comunità open source contro gli avvisi allarmistici di Play Protect, le <em>Restricted Settings</em> e gli obblighi di registrazione imposti agli sviluppatori.</p>
+<p class="bib-item"><span class="bib-num">[31]</span> <strong>Parlamento Europeo e Consiglio:</strong> <a href="https://eur-lex.europa.eu/eli/reg/2022/1925/oj?locale=it">Regolamento (UE) 2022/1925 relativo a mercati equi e contendibili nel settore digitale (Digital Markets Act)</a>. In particolare l&#x27;Articolo 6, paragrafo 4, che obbliga i <em>gatekeeper</em> designati a permettere l&#x27;installazione e l&#x27;uso effettivo di app di terze parti e di store alternativi.</p>
+<p class="bib-item"><span class="bib-num">[32]</span> <strong>European Environment Agency (EEA):</strong> <a href="https://www.eea.europa.eu/en/analysis/publications/europes-consumption-in-a-circular-economy-the-benefits-of-longer-lasting-electronics">Europe&#x27;s circular economy: Smartphones and consumer electronics</a>. Studio sull&#x27;impatto ambientale del ciclo di vita ridotto degli smartphone in Europa e sulla sostituzione anticipata causata da limiti software.</p>
+<p class="bib-item"><span class="bib-num">[33]</span> <strong>Free Software Foundation Europe (FSFE):</strong> <a href="https://fsfe.org/activities/upcyclingandroid/">Upcycling Android: The Right to Install Any Software on Any Device</a>. Iniziativa europea che spiega perché il diritto di sbloccare i telefoni e installare sistemi operativi liberi è fondamentale per combattere l&#x27;obsolescenza programmata.</p>
+<p class="bib-item"><span class="bib-num">[34]</span> <strong>Fraunhofer IZM / Commissione Europea (JRC), Cordella et al.:</strong> <a href="https://publications.jrc.ec.europa.eu/repository/handle/JRC124077">Reducing the carbon footprint of ICT products through material efficiency strategies: A life cycle analysis of smartphones</a> <em>(vedi anche Fraunhofer IZM, <a href="https://www.izm.fraunhofer.de/content/dam/izm/de/documents/Abteilungen/Environmental_Reliability_Engineering/Projekte/Carbon%20savings%20reuse%20of%20ICT%20equipment%20November_2022.pdf">Carbon savings reuse of ICT equipment</a>)</em>. Studio sul ciclo di vita (LCA) che dimostra come fino all&#x27;80% delle emissioni totali di gas serra di uno smartphone derivi dalla produzione e dall&#x27;estrazione delle materie prime, rendendo il prolungamento della vita del telefono la misura ecologica più importante.</p>
+<p class="bib-item"><span class="bib-num">[35]</span> <strong>Commissione Europea:</strong> <a href="https://eur-lex.europa.eu/eli/reg/2023/1670/oj">Regolamento (UE) 2023/1670 che stabilisce i requisiti di progettazione ecocompatibile per smartphone e tablet</a>. Regolamento europeo sull&#x27;Ecodesign che impone almeno 5 anni di aggiornamenti software e di sicurezza, oltre alla disponibilità dei pezzi di ricambio.</p>
+<p class="bib-item"><span class="bib-num">[36]</span> <strong>Parlamento Europeo e Consiglio:</strong> <a href="https://eur-lex.europa.eu/eli/dir/2024/825/oj?locale=it">Direttiva (UE) 2024/825 sulla responsabilizzazione dei consumatori per la transizione verde</a>. Normativa europea contro le pratiche commerciali scorrette legate alla durata dei prodotti e agli aggiornamenti software.</p>
+<p class="bib-item"><span class="bib-num">[37]</span> <strong>Joint Research Centre (JRC) / Commissione Europea:</strong> <a href="https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2021-12/JRC_Report_Repair_Score_Smartphone_Tablets_v2.pdf">Analysis of the impact of parts pairing on the repair and reuse of mobile phones</a>. Rapporto tecnico della Commissione Europea sull&#x27;indice di riparabilità degli smartphone e sugli ostacoli creati dalla serializzazione dei componenti (<em>parts pairing</em>).</p>
+<p class="bib-item"><span class="bib-num">[38]</span> <strong>Parlamento Europeo e Consiglio:</strong> <a href="https://eur-lex.europa.eu/eli/dir/2024/1799/oj?locale=it">Direttiva (UE) 2024/1799 recante norme comuni che promuovono la riparazione dei beni</a> <em>(recepita in Italia con D.Lgs. 25 settembre 2026, n. 176, G.U. n. 233 del 7 ottobre 2026, in vigore dal 22 ottobre 2026)</em>. Direttiva europea sul Diritto alla Riparazione (in particolare l&#x27;Articolo 5 sul divieto di ostacolare l&#x27;uso di pezzi di ricambio usati, compatibili o riparati tramite blocchi hardware o software).</p>
+<p class="bib-item"><span class="bib-num">[39]</span> <strong>Commissione Europea:</strong> <a href="https://eur-lex.europa.eu/eli/reg/2023/1670/oj">Regolamento (UE) 2023/1670 (Ecodesign per smartphone e tablet), Allegato II</a>. Requisiti specifici sull&#x27;accesso alle riparazioni, sulla sostituzione dei componenti e sulle informazioni per la manutenzione.</p>
+<h3 id="capitolo-5">Capitolo 5</h3>
+<p class="bib-item"><span class="bib-num">[40]</span> <strong>Android Open Source Project (AOSP):</strong> <a href="https://source.android.com/docs/security/features/verifiedboot/avb?hl=it">Android Verified Boot (AVB): Architecture and Custom Key Support</a>. Specifiche tecniche ufficiali di AOSP sulla firma crittografica del bootloader e sul supporto per l&#x27;installazione di una chiave di verifica personale (<code>avb_custom_key</code>) su sistemi operativi di terze parti.</p>
+<p class="bib-item"><span class="bib-num">[41]</span> <strong>W3C / FIDO Alliance:</strong> <a href="https://www.w3.org/TR/webauthn-3/">Web Authentication: An API for accessing Public Key Credentials (WebAuthn Level 3)</a>. Standard aperto internazionale per l&#x27;autenticazione crittografica forte, progettato per funzionare su qualsiasi piattaforma e browser senza dipendere da sistemi operativi proprietari.</p>
+<p class="bib-item"><span class="bib-num">[42]</span> <strong>Trattato sul Funzionamento dell&#x27;Unione Europea (TFUE):</strong> <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:12012E/TXT">Articolo 102 (Divieto di abuso di posizione dominante)</a>. Norma cardine del diritto antitrust europeo contro l&#x27;abuso di posizione dominante, le vendite abbinate forzate (<em>tying</em>) e le barriere tecniche alla concorrenza.</p>
+<p class="bib-item"><span class="bib-num">[43]</span> <strong>Decreto Legislativo 6 settembre 2005, n. 206:</strong> <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206">Codice del Consumo, Artt. 20-22 (Pratiche commerciali scorrette e ingannevoli)</a>. Norme sulla trasparenza verso il consumatore, sull&#x27;omissione di informazioni rilevanti e sulle pratiche che limitano la libertà di scelta dell&#x27;acquirente.</p>
+<p class="bib-item"><span class="bib-num">[44]</span> <strong>Legge 10 ottobre 1990, n. 287:</strong> <a href="https://www.bosettiegatti.eu/info/norme/statali/1990_0287.htm">Norme per la tutela della concorrenza e del mercato, Art. 3 (Abuso di posizione dominante)</a>. Divieto nazionale di imporre condizioni ingiustificatamente gravose o di bloccare l&#x27;accesso al mercato a concorrenti e riparatori indipendenti.</p>
+<p class="bib-item"><span class="bib-num">[45]</span> <strong>Legge 18 giugno 1998, n. 192:</strong> <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1998-06-18;192!vig=">Art. 9 (Abuso di dipendenza economica)</a>. Norma che tutela le imprese e i professionisti che si trovano in una posizione di dipendenza economica da un produttore e subiscono condizioni contrattuali o tecniche arbitrarie.</p>
+  </main>
+
+</body>
+</html>

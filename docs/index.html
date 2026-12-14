@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feudalesimo Tascabile — Chi possiede davvero il tuo smartphone?</title>
+  <meta name="description" content="Spendi centinaia di euro per uno smartphone, ma documenti di Stato, banca, riparazioni e durata dipendono dal permesso di aziende private. Scopri perché riguarda tutti e cosa si può cambiare.">
+  <meta property="og:title" content="Feudalesimo Tascabile — Chi possiede davvero il tuo smartphone?">
+  <meta property="og:description" content="Documenti digitali bloccati, bonifici vincolati alle app, schermi sabotati dopo la riparazione e telefoni scaduti in 3-4 anni. L'indagine civica italiana.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+          <path d="M10 18h4"></path>
+          <path d="M9.5 10.5V8.8a2.5 2.5 0 0 1 5 0v1.7"></path>
+          <rect x="8.8" y="10.5" width="6.4" height="4.5" rx="1"></rect>
+        </svg>
+        <span>Feudalesimo Tascabile</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigazione principale">
+        <a href="#casi-reali">I casi reali</a>
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#test">Fai il test</a>
+        <a href="#soluzioni">Le soluzioni</a>
+        <a class="nav-cta" href="Feudalesimo-Tascabile-v2.0.pdf" download>Scarica il PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Lo compri. Ma non è davvero tuo.</h1>
+          <p class="hero-lead">
+            Paghi per intero il vetro, il metallo e il processore. Eppure per aprire i tuoi documenti di Stato, fare un bonifico dal computer di casa, cambiare lo schermo dal tecnico sotto casa o tenere il telefono più di quattro anni devi avere il permesso di chi te lo ha venduto.
+          </p>
+          <p class="hero-sub">
+            Questo problema tocca chiunque usi App IO, SPID, CIE o un conto corrente in Italia.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#casi-reali">Scopri cosa succede in 3 minuti</a>
+            <a class="btn btn-secondary" href="Feudalesimo-Tascabile-v2.0.pdf" download>Scarica il Report v2.0 (PDF)</a>
+          </div>
+          <p class="hero-meta">
+            Indagine civica e tecnico-normativa di Leonardo Palamidessi, Edizione 2.0 (Dicembre 2026), licenza aperta CC BY 4.0.
+          </p>
+        </div>
+
+        <aside id="simulatore" class="simulator-wrap" aria-label="Simulatore interattivo di smartphone bloccato">
+          <div class="phone-chassis">
+            <div class="phone-statusbar">
+              <span>12:04</span>
+              <span class="phone-notch" aria-hidden="true"></span>
+              <span class="status-icons" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 20V4"></path>
+                </svg>
+                <svg width="18" height="14" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="1" y="2" width="18" height="12" rx="2"></rect>
+                  <path d="M21 6v4"></path>
+                  <rect x="3.5" y="4.5" width="11" height="7" fill="currentColor" stroke="none"></rect>
+                </svg>
+              </span>
+            </div>
+
+            <div class="phone-appbar" role="tablist" aria-label="Scegli una situazione quotidiana">
+              <button type="button" class="app-tab is-active" role="tab" aria-selected="true" data-app="io">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <circle cx="9" cy="11" r="2.2"></circle>
+                  <path d="M14 10h4M14 14h4M6 16c.8-1.5 2-2 3-2s2.2.5 3 2"></path>
+                </svg>
+                <span>App IO</span>
+              </button>
+              <button type="button" class="app-tab" role="tab" aria-selected="false" data-app="banca">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M3 10h18M5 10v8M10 10v8M14 10v8M19 10v8M2 18h20M12 3 2 8h20L12 3z"></path>
+                </svg>
+                <span>Banca</span>
+              </button>
+              <button type="button" class="app-tab" role="tab" aria-selected="false" data-app="riparazione">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.6 5.6a1.5 1.5 0 0 0 2.1 2.1l5.6-5.6a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.1-2.1 2.3-2.3z"></path>
+                </svg>
+                <span>Schermo</span>
+              </button>
+              <button type="button" class="app-tab" role="tab" aria-selected="false" data-app="sistema">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+                <span>Sistema</span>
+              </button>
+            </div>
+
+            <div id="phoneScreen" class="phone-screen state-locked" aria-live="polite">
+              <div class="screen-badge" id="screenBadge">Accesso negato</div>
+              <h2 class="screen-title" id="screenTitle">Impossibile attivare la patente digitale</h2>
+              <p class="screen-code" id="screenCode">Play Integrity: MEETS_DEVICE_INTEGRITY = false</p>
+              <p class="screen-desc" id="screenDesc">
+                Hai un documento d'identità rilasciato dallo Stato, ma l'app pubblica interroga i server di Google. Se usi un sistema operativo libero, ti blocca fuori.
+              </p>
+              <div class="screen-footer" id="screenFooter">
+                Caso reale: repository pubblico pagopa/io-app, issue #6327
+              </div>
+            </div>
+          </div>
+
+          <div class="mode-switch" role="group" aria-label="Modalità del simulatore">
+            <button type="button" class="mode-btn is-active" data-mode="locked" aria-pressed="true">
+              Oggi (controllo aziendale)
+            </button>
+            <button type="button" class="mode-btn" data-mode="open" aria-pressed="false">
+              Come dovrebbe essere
+            </button>
+          </div>
+          <p class="simulator-hint">Tocca le quattro icone sul telefono o cambia modalità per vedere la differenza.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="casi-reali" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Quattro situazioni che toccano tutti, ogni giorno</h2>
+          <p class="section-intro">
+            Non serve saper modificare un telefono per subire questo sistema. Basta rinnovare un documento, fare un bonifico, riparare un vetro rotto o tenere lo stesso telefono per più di quattro anni.
+          </p>
+        </div>
+
+        <div class="ledger">
+          <article class="ledger-row">
+            <div class="ledger-topic">
+              <span class="topic-tag">Documenti e Stato</span>
+              <h3>La tua patente sul telefono chiede il permesso a Google</h3>
+            </div>
+            <div class="ledger-body">
+              <p>
+                Per attivare i documenti digitali dell'<strong>IT Wallet</strong> dentro l'App IO, l'applicazione verifica lo smartphone tramite le <strong>Google Play Integrity API</strong> (e i controlli equivalenti di Apple). Anche se possiedi una Carta d'Identità Elettronica valida rilasciata dal Ministero dell'Interno, il servizio pubblico ti esclude se il tuo telefono non monta un sistema approvato da un'azienda privata californiana.
+              </p>
+              <p class="ledger-fact">
+                Norma coinvolta: Art. 68 del Codice dell'Amministrazione Digitale (obbligo di neutralità tecnologica e standard aperti) e Art. 3 della Costituzione.
+              </p>
+              <details class="tech-details">
+                <summary>Dettaglio tecnico e fonti</summary>
+                <p>
+                  L'autenticazione sicura può poggiare su standard internazionali aperti come <strong>FIDO2 / WebAuthn</strong> e sul chip NFC già integrato nella CIE. Il ricorso a Play Integrity è documentato nella issue <code>#6327</code> su GitHub (<code>pagopa/io-app</code>) e nelle risposte formali di PagoPA alle istanze di accesso civico (FOIA, D.Lgs. 33/2013). Con il Regolamento europeo <strong>eIDAS 2.0 (UE 2024/1183)</strong>, gli Stati membri devono rendere disponibile il portafoglio europeo EUDI Wallet entro il <strong>24 dicembre 2026</strong>, mentre banche e grandi servizi dovranno accettarlo dal <strong>24 dicembre 2027</strong>.
+                </p>
+              </details>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-topic">
+              <span class="topic-tag">Soldi e banche</span>
+              <h3>Senza app certificata non fai nemmeno il bonifico dal PC</h3>
+            </div>
+            <div class="ledger-body">
+              <p>
+                Per applicare l'autenticazione forte europea (<strong>PSD2</strong>), quasi tutte le banche hanno eliminato le chiavette fisiche gratuite per risparmiare sui costi, spostando la conferma dei pagamenti sull'app del telefono. Poiché l'app bancaria usa quasi sempre controlli privati di Google o librerie anti-tampering proprietarie, un telefono sbloccato o senza servizi Google ti impedisce di disporre dei tuoi soldi anche dal browser del computer.
+              </p>
+              <p class="ledger-fact">
+                Norma coinvolta: Direttiva PSD2 (2015/2366, che non ha mai vietato i token hardware) e Direttiva 2014/92/UE sull'accesso non discriminatorio al conto di pagamento di base.
+              </p>
+              <details class="tech-details">
+                <summary>Dettaglio tecnico e fonti</summary>
+                <p>
+                  La sicurezza delle transazioni non dipende dal monopolio sul sistema operativo, ma da firme crittografiche asimmetriche, conferma sicura di ciò che si firma (<em>What You See Is What You Sign</em>) e fattori indipendenti come token fisici, smart card o lettura NFC della CIE.
+                </p>
+              </details>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-topic">
+              <span class="topic-tag">Durata e ambiente</span>
+              <h3>Un telefono sano "scade" dopo 3–4 anni per colpa del software</h3>
+            </div>
+            <div class="ledger-body">
+              <p>
+                L'hardware di uno smartphone moderno potrebbe funzionare senza problemi per 8–10 anni, ma in Europa la vita media reale si ferma a <strong>3–4 anni</strong>. Quando il produttore smette di aggiornare il telefono, le app bancarie e pubbliche alzano i requisiti minimi e smettono di aprirsi. A differenza di un PC, dove puoi installare un nuovo sistema operativo e continuare a usarlo, sullo smartphone il <em>bootloader</em> chiuso ti impedisce di salvarlo.
+              </p>
+              <p class="ledger-fact">
+                Dato reale: fino all'80% delle emissioni di gas serra di uno smartphone avviene in fabbrica prima che tu lo accenda (studi Fraunhofer IZM / Commissione Europea JRC; durata media EEA).
+              </p>
+              <details class="tech-details">
+                <summary>Dettaglio tecnico e fonti</summary>
+                <p>
+                  Sui PC i driver vivono nel kernel Linux <em>mainline</em>; sui telefoni i produttori usano <em>downstream kernel</em> chiusi legati a pacchetti binari proprietari (BSP). Quando finisce il supporto commerciale, il blocco del bootloader impedisce alla comunità open source di aggiornare il dispositivo, nonostante i 5 anni minimi previsti dal Regolamento Ecodesign (UE) 2023/1670.
+                </p>
+              </details>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-topic">
+              <span class="topic-tag">Riparazioni</span>
+              <h3>Cambi lo schermo o la batteria e il telefono ti punisce via software</h3>
+            </div>
+            <div class="ledger-body">
+              <p>
+                Su molti smartphone recenti, display, batterie e fotocamere hanno un codice seriale associato in fabbrica alla scheda madre (<em>parts pairing</em>). Se fai riparare il telefono dal tecnico sotto casa — anche montando un <strong>ricambio originale al 100%</strong> preso da un telefono identico — il sistema disattiva funzioni come la calibrazione dei colori, l'impronta digitale o la messa a fuoco e mostra avvisi fissi finché non paghi l'assistenza ufficiale.
+              </p>
+              <p class="ledger-fact">
+                Novità italiana: dal 22 ottobre 2026 è in vigore il <strong>D.Lgs. 176/2026</strong> (che recepisce la Direttiva UE 2024/1799 sul Diritto alla Riparazione), vietando gli ostacoli tecnici ai ricambi compatibili o usati e affidando i controlli all'AGCM.
+              </p>
+              <details class="tech-details">
+                <summary>Dettaglio tecnico e fonti</summary>
+                <p>
+                  Anche con il nuovo D.Lgs. 176/2026 (G.U. n. 233 del 7 ottobre 2026), la legge lascia margini interpretativi per «giustificazioni legittime e oggettive». Il rischio concreto è che i produttori continuino a difendere i blocchi sulle calibrazioni cloud usando la sicurezza come pretesto.
+                </p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="come-funziona" class="section section-alt">
+      <div class="container">
+        <div class="flow-header">
+          <div>
+            <h2>Come funziona il blocco (e come si risolve)</h2>
+            <p class="section-intro">
+              Il problema non è la sicurezza informatica. È a chi risponde il chip dentro il tuo telefono: al produttore che te lo ha venduto o a te che lo hai pagato.
+            </p>
+          </div>
+          <div class="segmented" role="group" aria-label="Vista dello schema">
+            <button type="button" class="seg-btn is-active" data-diagram="locked" aria-pressed="true">Oggi: filtro privato</button>
+            <button type="button" class="seg-btn" data-diagram="open" aria-pressed="false">Soluzione: standard aperti</button>
+          </div>
+        </div>
+
+        <div class="diagram-frame">
+          <div id="diagramLocked" class="diagram-panel">
+            <svg viewBox="0 0 820 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schema del modello attuale controllato da piattaforme private">
+              <rect x="8" y="8" width="804" height="199" rx="12" fill="#FFFFFF" stroke="#D8DCE2" stroke-width="1.5"/>
+              <text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#D92D20">Modello attuale: decidi tu cosa compri, ma Google o Apple decidono cosa puoi usare</text>
+
+              <rect x="28" y="62" width="164" height="84" rx="8" fill="#F9FAFB" stroke="#D8DCE2" stroke-width="1.5"/>
+              <text x="110" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#000000">Tu e il tuo telefono</text>
+              <text x="110" y="118" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#4B525E">Pagato al 100%, ma</text>
+              <text x="110" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#4B525E">bootloader blindato</text>
+
+              <path d="M 192 104 L 234 104" stroke="#4B525E" stroke-width="2" marker-end="url(#arrGray)"/>
+
+              <rect x="236" y="62" width="164" height="84" rx="8" fill="#F9FAFB" stroke="#D8DCE2" stroke-width="1.5"/>
+              <text x="318" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#000000">App Stato / Banca</text>
+              <text x="318" y="118" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#4B525E">App IO, CieID, conto</text>
+              <text x="318" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#4B525E">corrente, sanità</text>
+
+              <path d="M 400 104 L 442 104" stroke="#D92D20" stroke-width="2" marker-end="url(#arrAlert)"/>
+
+              <rect x="444" y="62" width="174" height="84" rx="8" fill="#D92D20"/>
+              <text x="531" y="95" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Verifica privata</text>
+              <text x="531" y="117" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#FEE4E2">Google Play Integrity</text>
+              <text x="531" y="133" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#FEE4E2">o Apple Attestation</text>
+
+              <path d="M 618 104 L 656 104" stroke="#D92D20" stroke-width="2" marker-end="url(#arrAlert)"/>
+
+              <rect x="658" y="62" width="134" height="84" rx="8" fill="#FEF3F2" stroke="#D92D20" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="725" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#B42318">Esclusione</text>
+              <text x="725" y="117" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#7A271A">OS libero o telefono</text>
+              <text x="725" y="133" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#7A271A">vecchio = bloccato</text>
+
+              <text x="28" y="182" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" fill="#4B525E">
+                Risultato: perfino un sistema operativo progettato per la massima sicurezza come GrapheneOS viene respinto dalle app perché privo del bollino commerciale di Google.
+              </text>
+
+              <defs>
+                <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#4B525E"/>
+                </marker>
+                <marker id="arrAlert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#D92D20"/>
+                </marker>
+              </defs>
+            </svg>
+          </div>
+
+          <div id="diagramOpen" class="diagram-panel" hidden>
+            <svg viewBox="0 0 820 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schema del modello basato su standard aperti e controllo del proprietario">
+              <rect x="8" y="8" width="804" height="199" rx="12" fill="#FFFFFF" stroke="#B7DEC9" stroke-width="1.5"/>
+              <text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0E7A47">Soluzione praticabile: la stessa sicurezza dei computer, senza padroni sul tuo hardware</text>
+
+              <rect x="28" y="62" width="184" height="84" rx="8" fill="#F6FBF8" stroke="#85C7A6" stroke-width="1.5"/>
+              <text x="120" y="95" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#000000">Tuo dispositivo o PC</text>
+              <text x="120" y="117" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#4B525E">Sbloccabile con le tue</text>
+              <text x="120" y="133" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#4B525E">chiavi (avb_custom_key)</text>
+
+              <path d="M 212 104 L 256 104" stroke="#0E7A47" stroke-width="2" marker-end="url(#arrOpen)"/>
+
+              <rect x="258" y="62" width="244" height="84" rx="8" fill="#F6FBF8" stroke="#85C7A6" stroke-width="1.5"/>
+              <text x="380" y="95" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#000000">Standard aperti e CIE NFC</text>
+              <text x="380" y="117" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#0E7A47">FIDO2 / WebAuthn + token esterni</text>
+              <text x="380" y="133" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#4B525E">Verifica su chiave del cittadino, non sull'OS</text>
+
+              <path d="M 502 104 L 546 104" stroke="#0E7A47" stroke-width="2" marker-end="url(#arrOpen)"/>
+
+              <rect x="548" y="62" width="244" height="84" rx="8" fill="#0E7A47"/>
+              <text x="670" y="95" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Accesso pubblico garantito</text>
+              <text x="670" y="117" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#E3F5EC">App o browser web alla pari</text>
+              <text x="670" y="133" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#E3F5EC">Zero dipendenza da Google/Apple</text>
+
+              <text x="28" y="182" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" fill="#4B525E">
+                Risultato: la sicurezza crittografica resta altissima, il cittadino sceglie il proprio software e un telefono dura quanto il suo hardware.
+              </text>
+
+              <defs>
+                <marker id="arrOpen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E7A47"/>
+                </marker>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="test" class="section">
+      <div class="container quiz-layout">
+        <div class="quiz-intro">
+          <h2>Quanto è davvero tuo il tuo smartphone?</h2>
+          <p class="section-intro">
+            Cinque domande pratiche per capire quanto controllo hai oggi sul dispositivo che hai in tasca. Nessun dato viene inviato online: tutto avviene sul tuo browser.
+          </p>
+          <div class="quiz-progress" id="quizProgress">0 di 5 risposte</div>
+        </div>
+
+        <div class="quiz-panel">
+          <div id="quizQuestions" class="quiz-list"></div>
+
+          <div id="quizResult" class="quiz-result" hidden aria-live="polite">
+            <div class="result-top">
+              <div>
+                <div class="result-label">Il tuo livello di possesso reale</div>
+                <div class="result-profile" id="resultProfile"></div>
+              </div>
+              <div class="result-score" id="resultScore"></div>
+            </div>
+            <div class="result-bar-track" aria-hidden="true">
+              <div class="result-bar-fill" id="resultBar"></div>
+            </div>
+            <p class="result-text" id="resultText"></p>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary" id="copyResultBtn">Copia il risultato per condividerlo</button>
+              <button type="button" class="btn btn-secondary" id="resetQuizBtn">Rifai il test</button>
+              <span class="copy-status" id="copyResultStatus" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="soluzioni" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Tre regole semplici per uscire dal blocco</h2>
+          <p class="section-intro">
+            Non serve inventare tecnologie nuove: basta estendere agli smartphone le garanzie che esistono già sui personal computer e applicare le leggi europee e italiane già approvate.
+          </p>
+        </div>
+
+        <div class="solutions-grid">
+          <article class="solution-col">
+            <h3>Chiavi al proprietario</h3>
+            <p>
+              Come avviene già con UEFI sui computer, ogni utente deve poter sbloccare il bootloader localmente senza chiedere permessi ai server aziendali e caricare le proprie chiavi personali (<code>avb_custom_key</code>), senza fusibili bruciati (<em>eFuse</em>) né decadenza automatica della garanzia legale sull'hardware.
+            </p>
+          </article>
+
+          <article class="solution-col">
+            <h3>Stato neutrale</h3>
+            <p>
+              AgID, PagoPA e IPZS devono rimuovere Google Play Integrity e le attestazioni private da App IO, IT Wallet, CieID e SPID. La sicurezza pubblica deve basarsi su standard aperti (WebAuthn, FIDO2, chip NFC della CIE) e offrire sempre la stessa operatività da browser web.
+            </p>
+          </article>
+
+          <article class="solution-col">
+            <h3>Riparazioni senza blocchi</h3>
+            <p>
+              Applicando fino in fondo il D.Lgs. 176/2026 e il Regolamento Ecodesign, vanno vietati i blocchi software sui pezzi di ricambio originali, usati o compatibili (<em>parts pairing</em>), obbligando i produttori a fornire gratuitamente in locale gli eventuali strumenti di calibrazione.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approfondisci" class="section">
+      <div class="container share-grid">
+        <div class="report-box">
+          <h2>Leggi il report tecnico-normativo completo</h2>
+          <p>
+            La versione 2.0 raccoglie tutta l'analisi tecnica (Boot ROM, TrustZone, TEE, eFuse, Samsung One UI 8, Play Integrity), i riferimenti costituzionali e normativi (CAD, PSD2, eIDAS 2.0, DMA, Ecodesign, D.Lgs. 176/2026) e le proposte puntuali per AGCM, AgID, Garante Privacy e Commissione Europea.
+          </p>
+          <div class="report-links">
+            <a class="btn btn-primary" href="Feudalesimo-Tascabile-v2.0.pdf" download>Scarica il PDF v2.0</a>
+            <a class="btn btn-secondary" href="https://github.com/LeoPalamidessi/Feudalesimo-Tascabile-chi-possiede-davvero-il-tuo-smartphone/blob/main/paper/paper.md" target="_blank" rel="noopener noreferrer">Leggi su GitHub (Markdown)</a>
+          </div>
+          <ul class="ref-list">
+            <li><strong>Archivio DOI Zenodo:</strong> <a href="https://doi.org/10.5281/zenodo.23457810" target="_blank" rel="noopener noreferrer">10.5281/zenodo.23457810</a></li>
+            <li><strong>Caso pubblico IT Wallet:</strong> <a href="https://github.com/pagopa/io-app/issues/6327" target="_blank" rel="noopener noreferrer">pagopa/io-app — Issue #6327</a></li>
+            <li><strong>Campagna internazionale:</strong> <a href="https://keepandroidopen.org/it/" target="_blank" rel="noopener noreferrer">Keep Android Open</a></li>
+          </ul>
+        </div>
+
+        <div class="spread-box">
+          <h2>Aiuta a farne parlare fuori dalla nicchia</h2>
+          <p>
+            Questo tema resta invisibile finché rimane nei forum per addetti ai lavori. Se pensi che riguardare documenti, banche e durata del telefono sia una questione pubblica, condividi questa pagina con amici, colleghi o giornalisti.
+          </p>
+          <div class="share-buttons">
+            <button type="button" class="btn btn-secondary" id="copyPageBtn">Copia link della pagina</button>
+            <a class="btn btn-secondary" id="shareEmail" href="#">Invia via email</a>
+            <a class="btn btn-secondary" id="shareReddit" href="#" target="_blank" rel="noopener noreferrer">Condividi su Reddit</a>
+            <a class="btn btn-secondary" id="shareLinkedin" href="#" target="_blank" rel="noopener noreferrer">Condividi su LinkedIn</a>
+            <a class="btn btn-secondary" id="shareMastodon" href="#" target="_blank" rel="noopener noreferrer">Condividi su Mastodon</a>
+          </div>
+          <p class="copy-status" id="copyPageStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Feudalesimo Tascabile</strong> — Leonardo Palamidessi (<a href="mailto:leonardo.palamidessi@proton.me">leonardo.palamidessi@proton.me</a>)
+      </div>
+      <div class="footer-links">
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener noreferrer">Licenza CC BY 4.0</a>
+        <a href="https://github.com/LeoPalamidessi/Feudalesimo-Tascabile-chi-possiede-davvero-il-tuo-smartphone" target="_blank" rel="noopener noreferrer">Codice sorgente su GitHub</a>
+      </div>
+      <div class="footer-privacy">
+        Questa pagina è statica: non usa cookie, tracker né font esterni.
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
